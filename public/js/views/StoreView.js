@@ -16,17 +16,25 @@ export const StoreView = {
     const selectedColorIdx = state.selectedSwatches[p.id] || 0;
     const colors = p.colors || [{ name: 'Default', hex: '#EDE6DB' }];
     const images = getProductImages(p);
+    const activeImgIdx = (state.cardImageIndices?.[p.id] || 0) % images.length;
 
     return `
       <article class="product-card">
         <div class="product-media" onclick="openProductModal('${p.id}')">
-          <img src="${escapeHtml(images[0])}" alt="${escapeHtml(p.name)}" loading="lazy" />
+          <img src="${escapeHtml(images[activeImgIdx])}" alt="${escapeHtml(p.name)}" loading="lazy" />
           <div class="card-badges">
             ${hasDiscount ? `<span class="badge badge-sale">-${discPct}% OFF</span>` : ''}
             ${p.isPreOrder ? `<span class="badge badge-preorder">PRE-ORDER • 4-6 DAYS</span>` : ''}
             ${totalStock === 0 && !p.isPreOrder ? `<span class="badge badge-soldout">SOLD OUT</span>` : ''}
-            ${images.length > 1 ? `<span class="badge badge-photos">📷 ${images.length} Photos</span>` : ''}
+            ${images.length > 1 ? `<span class="badge badge-photos">📷 ${activeImgIdx + 1}/${images.length}</span>` : ''}
           </div>
+          ${images.length > 1 ? `
+            <button class="card-slider-arrow prev" onclick="event.stopPropagation(); slideCardImage('${p.id}', -1)" title="Previous photo">‹</button>
+            <button class="card-slider-arrow next" onclick="event.stopPropagation(); slideCardImage('${p.id}', 1)" title="Next photo">›</button>
+            <div class="card-dots">
+              ${images.map((_, i) => `<span class="card-dot ${i === activeImgIdx ? 'active' : ''}"></span>`).join('')}
+            </div>
+          ` : ''}
           <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist('${p.id}')" title="Save to Wishlist">
             ${isWished ? '❤️' : '🤍'}
           </button>
@@ -83,7 +91,14 @@ export const StoreView = {
 
     document.getElementById('productModalBody').innerHTML = `
       <div>
-        <img src="${escapeHtml(activeImg)}" alt="${escapeHtml(p.name)}" />
+        <div class="modal-gallery-stage">
+          <img class="modal-main-img" src="${escapeHtml(activeImg)}" alt="${escapeHtml(p.name)}" />
+          ${images.length > 1 ? `
+            <button class="modal-arrow-btn prev" onclick="slideModalImage(-1)" title="Previous photo">‹</button>
+            <button class="modal-arrow-btn next" onclick="slideModalImage(1)" title="Next photo">›</button>
+            <span class="modal-photo-counter">${modalState.imageIdx + 1} / ${images.length}</span>
+          ` : ''}
+        </div>
         ${images.length > 1 ? `
           <div class="modal-gallery-thumbs">
             ${images

@@ -152,6 +152,18 @@ function selectSwatch(productId, idx) {
   if (document.getElementById('view-wishlist').classList.contains('active')) renderWishlist();
 }
 
+function slideCardImage(productId, delta) {
+  const p = state.products.find((item) => item.id === productId);
+  if (!p) return;
+  const images = getProductImages(p);
+  if (images.length <= 1) return;
+  if (!state.cardImageIndices) state.cardImageIndices = {};
+  const cur = state.cardImageIndices[productId] || 0;
+  state.cardImageIndices[productId] = (cur + delta + images.length) % images.length;
+  renderCatalog();
+  if (document.getElementById('view-wishlist').classList.contains('active')) renderWishlist();
+}
+
 function toggleWishlist(id) {
   const idx = state.wishlist.indexOf(id);
   if (idx === -1) {
@@ -190,6 +202,15 @@ function setModalImage(idx) {
   modalState.imageIdx = idx;
   const p = state.products.find((item) => item.id === modalState.productId);
   if (p) StoreView.renderProductModal(p, modalState);
+}
+
+function slideModalImage(delta) {
+  const p = state.products.find((item) => item.id === modalState.productId);
+  if (!p) return;
+  const images = getProductImages(p);
+  if (images.length <= 1) return;
+  modalState.imageIdx = (modalState.imageIdx + delta + images.length) % images.length;
+  StoreView.renderProductModal(p, modalState);
 }
 
 function setModalColor(idx) {
@@ -344,6 +365,12 @@ function addToCart(product, size, color, qty) {
   }
   StoreModel.saveCart();
   StoreView.renderCart(state);
+  const badge = document.getElementById('cartCount');
+  if (badge) {
+    badge.classList.remove('pop');
+    void badge.offsetWidth;
+    badge.classList.add('pop');
+  }
   showToast(`Added ${product.name} to Bag`);
 }
 
@@ -810,9 +837,11 @@ Object.assign(window, {
   setCategory,
   renderCatalog,
   selectSwatch,
+  slideCardImage,
   toggleWishlist,
   openProductModal,
   setModalImage,
+  slideModalImage,
   setModalColor,
   setModalSize,
   addModalItemToBag,
@@ -850,6 +879,15 @@ Object.assign(window, {
   saveSettings,
   closeModal,
   closeModalOnBackdrop
+});
+
+window.addEventListener('keydown', (e) => {
+  const modal = document.getElementById('productModal');
+  if (modal && modal.classList.contains('open')) {
+    if (e.key === 'ArrowLeft') slideModalImage(-1);
+    else if (e.key === 'ArrowRight') slideModalImage(1);
+    else if (e.key === 'Escape') closeModal('productModal');
+  }
 });
 
 window.addEventListener('DOMContentLoaded', initApp);

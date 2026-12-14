@@ -18,6 +18,7 @@ export const StoreModel = {
     wishlist: JSON.parse(localStorage.getItem('ceymira_wishlist') || '[]'),
     activeCategory: 'All',
     selectedSwatches: {},
+    cardImageIndices: {},
     lang: localStorage.getItem('ceymira_lang') || 'en',
     adminToken: sessionStorage.getItem('ceymira_admin_jwt') || null,
     studioIndices: { top: 0, bottom: 0, accessory: 0 },

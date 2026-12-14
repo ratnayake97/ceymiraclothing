@@ -5,6 +5,7 @@ const FILE = 'settings.json';
 
 export const SettingsModel = {
   getRaw() {
+    const defaultPin = process.env.CEYMIRA_ADMIN_PIN || '1234';
     const current = readJson(FILE, {
       id: 'main',
       storeName: 'Ceymira Clothing',
@@ -16,10 +17,10 @@ export const SettingsModel = {
       freeDeliveryThreshold: 8500,
       bankTransferDiscountPct: 5,
       bundleDiscountPct: 10,
-      adminPinHash: hashPin('1234')
+      adminPinHash: hashPin(defaultPin)
     });
     if (!current.adminPinHash) {
-      current.adminPinHash = hashPin(current.adminPin || '1234');
+      current.adminPinHash = hashPin(current.adminPin || defaultPin);
       delete current.adminPin;
       writeJson(FILE, current);
     }

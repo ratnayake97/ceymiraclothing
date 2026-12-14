@@ -1,19 +1,19 @@
 :root {
-  --bg: #FAF7F2;
+  --bg: #F5F9FD;
   --surface: #FFFFFF;
-  --surface-soft: #F3EDE3;
-  --ink: #1C1917;
-  --ink-muted: #6B635B;
-  --accent: #C26D53;
-  --accent-dark: #9D4E37;
-  --sage: #4E6352;
-  --whatsapp: #1D9B52;
-  --whatsapp-dark: #157D40;
-  --border: #E7DFD3;
-  --danger: #B91C1C;
-  --shadow-sm: 0 2px 10px rgba(28, 25, 23, 0.05);
-  --shadow-md: 0 12px 32px rgba(28, 25, 23, 0.09);
-  --radius: 14px;
+  --surface-soft: #E8F3FC;
+  --ink: #0F2942;
+  --ink-muted: #526B84;
+  --accent: #0EA5E9;
+  --accent-dark: #0284C7;
+  --sage: #0369A1;
+  --whatsapp: #16A34A;
+  --whatsapp-dark: #15803D;
+  --border: #D8E8F5;
+  --danger: #DC2626;
+  --shadow-sm: 0 4px 14px rgba(15, 41, 66, 0.05);
+  --shadow-md: 0 14px 36px rgba(14, 165, 233, 0.11);
+  --radius: 16px;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', 'Noto Sans Sinhala', system-ui, sans-serif;
 }
@@ -1931,4 +1931,122 @@ button, a, input, select, textarea {
   min-width: 64px;
   padding: 5px 8px;
   font-size: 0.82rem;
+}
+
+/* =========================================================
+   SKY BLUE LUXURY THEME & COMFORTABLE TYPOGRAPHY / ICONS
+   ========================================================= */
+
+body {
+  line-height: 1.65;
+  letter-spacing: 0.005em;
+}
+
+.site-header {
+  background: rgba(245, 249, 253, 0.9);
+  border-bottom: 1px solid var(--border);
+}
+
+.announcement-bar {
+  background: linear-gradient(90deg, #0F2942 0%, #0369A1 55%, #0284C7 100%);
+  color: #F0F9FF;
+  font-size: 0.82rem;
+  padding: 9px 16px;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #F0F8FF 0%, #E0F2FE 55%, #F8FBFF 100%);
+  padding: 42px 0 34px;
+}
+
+.hero-desc {
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.25);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0369A1 0%, #0284C7 100%);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  border: 1.5px solid #BAE6FD;
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  background: var(--surface-soft);
+}
+
+.nav-link.active {
+  background: var(--accent-dark);
+  color: #FFFFFF;
+}
+
+.bag-trigger {
+  background: var(--ink);
+  box-shadow: 0 4px 14px rgba(15, 41, 66, 0.16);
+}
+
+.trust-strip {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+}
+
+.trust-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--accent-dark);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ui-icon {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.ui-icon-sm {
+  width: 15px;
+  height: 15px;
+}
+
+.wishlist-btn {
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+
+.wishlist-btn.wished {
+  color: #E11D48;
+}
+
+.product-title {
+  font-size: 1.02rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.muted {
+  color: var(--ink-muted);
+  line-height: 1.55;
 }

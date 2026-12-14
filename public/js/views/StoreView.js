@@ -35,8 +35,8 @@ export const StoreView = {
               ${images.map((_, i) => `<span class="card-dot ${i === activeImgIdx ? 'active' : ''}"></span>`).join('')}
             </div>
           ` : ''}
-          <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist('${p.id}')" title="Save to Wishlist">
-            ${isWished ? '❤️' : '🤍'}
+          <button class="wishlist-btn ${isWished ? 'wished' : ''}" onclick="event.stopPropagation(); toggleWishlist('${p.id}')" title="Save to Wishlist">
+            <svg class="ui-icon ui-icon-sm" style="fill:${isWished ? 'currentColor' : 'none'};" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           </button>
         </div>
         <div class="product-body">

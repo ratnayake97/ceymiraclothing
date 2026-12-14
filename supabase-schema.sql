@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS ceymira_clothing_products (
   description TEXT,
   colors JSONB DEFAULT '[]'::jsonb,
   sizes JSONB DEFAULT '{}'::jsonb,
+  "sizeSpecs" JSONB DEFAULT '{}'::jsonb,
   "outfitRole" TEXT DEFAULT 'dress',
   "isPreOrder" BOOLEAN DEFAULT false,
   "isFeatured" BOOLEAN DEFAULT false,

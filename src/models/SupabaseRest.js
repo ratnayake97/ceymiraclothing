@@ -39,11 +39,20 @@ export const SupabaseRest = {
     const { url, key, enabled } = this.getCredentials();
     if (!enabled) return null;
     try {
-      const res = await fetch(`${url}/rest/v1/${table}`, {
+      let res = await fetch(`${url}/rest/v1/${table}`, {
         method: 'POST',
         headers: this.headers(key, { Prefer: 'resolution=merge-duplicates,return=representation' }),
         body: JSON.stringify(record)
       });
+      if (!res.ok && res.status === 400 && record && typeof record === 'object' && 'sizeSpecs' in record) {
+        const clone = { ...record };
+        delete clone.sizeSpecs;
+        res = await fetch(`${url}/rest/v1/${table}`, {
+          method: 'POST',
+          headers: this.headers(key, { Prefer: 'resolution=merge-duplicates,return=representation' }),
+          body: JSON.stringify(clone)
+        });
+      }
       if (!res.ok) return null;
       const rows = await res.json();
       return Array.isArray(rows) ? rows[0] : rows;

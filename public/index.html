@@ -418,28 +418,36 @@
       <button class="modal-close" onclick="closeModal('fitModal')">✕</button>
       <span class="eyebrow">SMART SIZE RECOMMENDER</span>
       <h3 class="modal-title">Find Your Exact Ceymira Fit</h3>
-      <p class="muted">Enter your measurements to get an instant size recommendation and minimize exchanges.</p>
-      <div class="form-grid-2" style="margin-top: 16px;">
+      <p class="muted">Select the item you want to wear and enter your measurements. Our fit engine matches your body to that specific garment's cut.</p>
+      <div class="form-group" style="margin-top: 14px;">
+        <label>Select Item / Garment Style</label>
+        <select id="fitProductSelect"></select>
+      </div>
+      <div class="form-grid-2" style="margin-top: 12px;">
         <div class="form-group">
           <label>Height (cm) — e.g. 160</label>
-          <input type="number" id="fitHeight" value="160" min="135" max="190" />
+          <input type="number" id="fitHeight" value="160" min="135" max="195" />
         </div>
         <div class="form-group">
           <label>Weight (kg) — e.g. 54</label>
-          <input type="number" id="fitWeight" value="54" min="35" max="120" />
+          <input type="number" id="fitWeight" value="54" min="35" max="130" />
         </div>
         <div class="form-group">
           <label>Bust / Chest (inches, optional)</label>
-          <input type="number" id="fitBust" placeholder="e.g. 34" min="28" max="52" />
+          <input type="number" id="fitBust" placeholder="e.g. 34" min="26" max="54" />
         </div>
         <div class="form-group">
-          <label>Fit Preference</label>
-          <select id="fitPref">
-            <option value="regular">Regular / Tailored</option>
-            <option value="fitted">Snug / Fitted</option>
-            <option value="relaxed">Relaxed / Modest</option>
-          </select>
+          <label>Waist (inches, optional)</label>
+          <input type="number" id="fitWaist" placeholder="e.g. 28" min="22" max="48" />
         </div>
+      </div>
+      <div class="form-group" style="margin-top: 12px;">
+        <label>Fit Preference</label>
+        <select id="fitPref">
+          <option value="regular">Regular / Tailored</option>
+          <option value="fitted">Snug / Fitted</option>
+          <option value="relaxed">Relaxed / Modest</option>
+        </select>
       </div>
       <button class="btn btn-primary full-width" style="margin-top: 14px;" onclick="calculateFit()">Calculate My Ceymira Size</button>
       <div id="fitResultBox" class="fit-result-box" style="display:none;"></div>
@@ -545,14 +553,26 @@
         </div>
 
         <div class="form-group" style="margin-top: 12px;">
-          <label>Stock Quantities by Size (leave 0 if unavailable)</label>
-          <div class="size-stock-grid">
-            <div><span>XS</span><input type="number" id="szXS" min="0" value="0" /></div>
-            <div><span>S</span><input type="number" id="szS" min="0" value="5" /></div>
-            <div><span>M</span><input type="number" id="szM" min="0" value="8" /></div>
-            <div><span>L</span><input type="number" id="szL" min="0" value="5" /></div>
-            <div><span>XL</span><input type="number" id="szXL" min="0" value="2" /></div>
-            <div><span>Free Size</span><input type="number" id="szFree" min="0" value="0" /></div>
+          <label>Stock &amp; Hidden Fit Measurements (Inches — Hidden from Customers, Used by Find My Fit)</label>
+          <div class="size-spec-table-wrap">
+            <table class="size-spec-table">
+              <thead>
+                <tr>
+                  <th>Size</th>
+                  <th>Stock Qty</th>
+                  <th>Bust (in)</th>
+                  <th>Waist (in)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>XS</strong></td><td><input type="number" id="szXS" min="0" value="0" /></td><td><input type="number" step="0.5" id="spBustXS" placeholder="32" /></td><td><input type="number" step="0.5" id="spWaistXS" placeholder="25" /></td></tr>
+                <tr><td><strong>S</strong></td><td><input type="number" id="szS" min="0" value="5" /></td><td><input type="number" step="0.5" id="spBustS" placeholder="34" /></td><td><input type="number" step="0.5" id="spWaistS" placeholder="27" /></td></tr>
+                <tr><td><strong>M</strong></td><td><input type="number" id="szM" min="0" value="8" /></td><td><input type="number" step="0.5" id="spBustM" placeholder="36" /></td><td><input type="number" step="0.5" id="spWaistM" placeholder="29" /></td></tr>
+                <tr><td><strong>L</strong></td><td><input type="number" id="szL" min="0" value="5" /></td><td><input type="number" step="0.5" id="spBustL" placeholder="38" /></td><td><input type="number" step="0.5" id="spWaistL" placeholder="31" /></td></tr>
+                <tr><td><strong>XL</strong></td><td><input type="number" id="szXL" min="0" value="2" /></td><td><input type="number" step="0.5" id="spBustXL" placeholder="41" /></td><td><input type="number" step="0.5" id="spWaistXL" placeholder="34" /></td></tr>
+                <tr><td><strong>Free Size</strong></td><td><input type="number" id="szFree" min="0" value="0" /></td><td><input type="number" step="0.5" id="spBustFree" placeholder="38" /></td><td><input type="number" step="0.5" id="spWaistFree" placeholder="32" /></td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 

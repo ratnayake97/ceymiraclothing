@@ -1905,3 +1905,30 @@ button, a, input, select, textarea {
 .product-card {
   box-shadow: 0 2px 14px rgba(28, 25, 23, 0.04);
 }
+
+/* Admin Size & Hidden Measurement Specs Table */
+.size-spec-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+
+.size-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.size-spec-table th, .size-spec-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.size-spec-table input {
+  width: 100%;
+  min-width: 64px;
+  padding: 5px 8px;
+  font-size: 0.82rem;
+}

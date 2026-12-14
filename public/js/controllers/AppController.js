@@ -394,35 +394,111 @@ function sendOutfitToWhatsApp() {
   openWhatsAppUrl(msg);
 }
 
-function openFitModal() {
+function openFitModal(productId = null) {
+  const select = document.getElementById('fitProductSelect');
+  if (select) {
+    select.innerHTML = [
+      ...state.products.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.category)})</option>`),
+      `<option value="">General Ceymira Fit</option>`
+    ].join('');
+    if (productId) select.value = productId;
+  }
+  const box = document.getElementById('fitResultBox');
+  if (box) box.style.display = 'none';
   document.getElementById('fitModal').classList.add('open');
 }
 
+function applyRecommendedFitSize(productId, size) {
+  closeModal('fitModal');
+  const modal = document.getElementById('productModal');
+  if (modal && modal.classList.contains('open') && modalState.productId === productId) {
+    setModalSize(size);
+  } else {
+    openProductModal(productId);
+    setModalSize(size);
+  }
+  showToast(`Selected recommended size ${size}`);
+}
+
 function calculateFit() {
+  const productId = document.getElementById('fitProductSelect')?.value || '';
+  const product = state.products.find((p) => p.id === productId);
   const h = Number(document.getElementById('fitHeight').value || 160);
   const w = Number(document.getElementById('fitWeight').value || 54);
-  const bust = Number(document.getElementById('fitBust').value || 0);
+  const rawBust = Number(document.getElementById('fitBust').value || 0);
+  const rawWaist = Number(document.getElementById('fitWaist').value || 0);
   const pref = document.getElementById('fitPref').value;
 
-  let score = w / ((h / 100) * (h / 100));
-  if (bust >= 40) score += 4;
-  else if (bust >= 36) score += 1.5;
-  if (pref === 'fitted') score -= 1.2;
-  if (pref === 'relaxed') score += 1.4;
+  const bmi = w / ((h / 100) * (h / 100));
+  const estBust = rawBust > 0 ? rawBust : Math.round((25 + bmi * 0.45) * 2) / 2;
+  const estWaist = rawWaist > 0 ? rawWaist : Math.round((19 + bmi * 0.42) * 2) / 2;
+  const ease = pref === 'fitted' ? 0 : pref === 'relaxed' ? 2.5 : 1.2;
+
+  const neededBust = estBust + ease;
+  const neededWaist = estWaist + ease;
+
+  const defaultSpecs = {
+    XS: { bust: 32, waist: 25 },
+    S: { bust: 34, waist: 27 },
+    M: { bust: 36, waist: 29 },
+    L: { bust: 38.5, waist: 31.5 },
+    XL: { bust: 41, waist: 34 },
+    'Free Size (S-L)': { bust: 38, waist: 32 },
+    'Plus Free (XL-2XL)': { bust: 43, waist: 37 },
+    'One Size': { bust: 40, waist: 34 }
+  };
 
   let rec = 'M';
   let note = 'Balanced tailored silhouette for everyday comfort.';
-  if (score < 19) { rec = 'XS'; note = 'Petite & slim proportions.'; }
-  else if (score < 21.8) { rec = 'S'; note = 'Standard small fit (UK 6–8 equivalent).'; }
-  else if (score < 25) { rec = 'M'; note = 'Standard medium fit (UK 10–12 equivalent).'; }
-  else if (score < 28.5) { rec = 'L'; note = 'Comfortable large fit (UK 14 equivalent).'; }
-  else { rec = 'XL'; note = 'Generous relaxed fit (UK 16–18 equivalent).'; }
+
+  if (product) {
+    const availSizes = Object.keys(product.sizes || {});
+    const specs = product.sizeSpecs || {};
+    const cat = (product.category || '').toLowerCase();
+    const isBottom = cat.includes('bottom') || cat.includes('skirt');
+    const isTop = cat.includes('top') || cat.includes('blouse');
+
+    const candidates = availSizes.map((sz) => {
+      const key = sz.startsWith('Free Size') ? 'Free' : sz;
+      const itemSpec = specs[sz] || specs[key] || defaultSpecs[sz] || { bust: 36, waist: 29 };
+      const gBust = Number(itemSpec.bust || defaultSpecs[sz]?.bust || 36);
+      const gWaist = Number(itemSpec.waist || defaultSpecs[sz]?.waist || 29);
+
+      let diff = 0;
+      if (isBottom) diff = gWaist - neededWaist;
+      else if (isTop) diff = gBust - neededBust;
+      else diff = Math.min(gBust - neededBust, gWaist - neededWaist);
+
+      return { sz, diff, gBust, gWaist };
+    });
+
+    const fitting = candidates.filter((c) => c.diff >= -0.4).sort((a, b) => a.diff - b.diff);
+    if (fitting.length) {
+      rec = fitting[0].sz;
+    } else if (candidates.length) {
+      rec = candidates.sort((a, b) => b.diff - a.diff)[0].sz;
+    }
+    note = `Matched specifically for "${product.name}" (${product.category}) with a ${pref} fit.`;
+  } else {
+    let score = bmi;
+    if (rawBust >= 40) score += 4;
+    else if (rawBust >= 36) score += 1.5;
+    if (pref === 'fitted') score -= 1.2;
+    if (pref === 'relaxed') score += 1.4;
+
+    if (score < 19) { rec = 'XS'; note = 'Petite & slim proportions.'; }
+    else if (score < 21.8) { rec = 'S'; note = 'Standard small fit (UK 6–8 equivalent).'; }
+    else if (score < 25) { rec = 'M'; note = 'Standard medium fit (UK 10–12 equivalent).'; }
+    else if (score < 28.5) { rec = 'L'; note = 'Comfortable large fit (UK 14 equivalent).'; }
+    else { rec = 'XL'; note = 'Generous relaxed fit (UK 16–18 equivalent).'; }
+  }
 
   const box = document.getElementById('fitResultBox');
   box.style.display = 'block';
   box.innerHTML = `
-    <strong>Recommended Ceymira Size: <span style="font-size:1.25rem; color:var(--accent-dark);">${rec}</span></strong>
-    <p class="muted" style="margin-top:4px;">${note} (For Stretch Saree Blouses, choose <strong>${rec === 'XL' ? 'Plus Free (XL-2XL)' : 'Free Size (S-L)'}</strong>.)</p>
+    <strong>Recommended Size: <span style="font-size:1.25rem; color:var(--accent-dark);">${escapeHtml(rec)}</span></strong>
+    <p class="muted" style="margin-top:4px;">${escapeHtml(note)}</p>
+    ${product ? `<button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="applyRecommendedFitSize('${escapeHtml(product.id)}', '${escapeHtml(rec)}')">Select Size ${escapeHtml(rec)} on This Item</button>` : ''}
   `;
 }
 
@@ -696,6 +772,11 @@ function openProductForm(productId = null) {
     document.getElementById('szL').value = p.sizes?.L ?? 0;
     document.getElementById('szXL').value = p.sizes?.XL ?? 0;
     document.getElementById('szFree').value = p.sizes?.['Free Size (S-L)'] ?? p.sizes?.['One Size'] ?? 0;
+    ['XS', 'S', 'M', 'L', 'XL', 'Free'].forEach((k) => {
+      const specKey = k === 'Free' ? (p.sizeSpecs?.['Free Size (S-L)'] ? 'Free Size (S-L)' : 'Free') : k;
+      document.getElementById(`spBust${k}`).value = p.sizeSpecs?.[specKey]?.bust ?? '';
+      document.getElementById(`spWaist${k}`).value = p.sizeSpecs?.[specKey]?.waist ?? '';
+    });
     document.getElementById('crudColors').value = (p.colors || []).map((c) => `${c.name}:${c.hex}`).join(', ');
     document.getElementById('crudNew').checked = Boolean(p.isNewArrival);
     document.getElementById('crudFeatured').checked = Boolean(p.isFeatured);
@@ -735,6 +816,22 @@ async function submitProductCrud(e) {
   if (free > 0) sizes['Free Size (S-L)'] = free;
   if (!Object.keys(sizes).length) sizes.M = 0;
 
+  const sizeSpecs = {};
+  [
+    { id: 'XS', key: 'XS' },
+    { id: 'S', key: 'S' },
+    { id: 'M', key: 'M' },
+    { id: 'L', key: 'L' },
+    { id: 'XL', key: 'XL' },
+    { id: 'Free', key: 'Free Size (S-L)' }
+  ].forEach(({ id: k, key }) => {
+    const bust = Number(document.getElementById(`spBust${k}`)?.value || 0);
+    const waist = Number(document.getElementById(`spWaist${k}`)?.value || 0);
+    if (bust > 0 || waist > 0) {
+      sizeSpecs[key] = { ...(bust > 0 ? { bust } : {}), ...(waist > 0 ? { waist } : {}) };
+    }
+  });
+
   const colors = document
     .getElementById('crudColors')
     .value.split(',')
@@ -758,6 +855,7 @@ async function submitProductCrud(e) {
     image: images[0],
     images,
     sizes,
+    sizeSpecs,
     colors,
     isNewArrival: document.getElementById('crudNew').checked,
     isFeatured: document.getElementById('crudFeatured').checked,
@@ -937,6 +1035,7 @@ Object.assign(window, {
   addOutfitToBag,
   sendOutfitToWhatsApp,
   openFitModal,
+  applyRecommendedFitSize,
   calculateFit,
   updateCartQty,
   renderCart,

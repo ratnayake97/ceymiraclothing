@@ -64,6 +64,7 @@ export const ProductModel = {
       description: String(body.description || '').trim(),
       colors: Array.isArray(body.colors) && body.colors.length ? body.colors : [{ name: 'Warm Ivory', hex: '#EDE6DB' }],
       sizes: body.sizes && typeof body.sizes === 'object' ? body.sizes : { S: 5, M: 5, L: 5 },
+      sizeSpecs: body.sizeSpecs && typeof body.sizeSpecs === 'object' ? body.sizeSpecs : {},
       outfitRole: body.outfitRole || 'dress',
       isPreOrder: Boolean(body.isPreOrder),
       isFeatured: Boolean(body.isFeatured),

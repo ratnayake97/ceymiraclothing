@@ -135,7 +135,7 @@ export const StoreView = {
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong style="font-size:0.82rem;">Select Size (${p.isPreOrder ? 'Made to Order' : `${selectedStock} left`})</strong>
-            <button class="btn btn-outline btn-sm" style="padding:3px 10px; font-size:0.74rem;" onclick="openFitModal()">📏 Find My Fit</button>
+            <button class="btn btn-outline btn-sm" style="padding:3px 10px; font-size:0.74rem;" onclick="openFitModal('${p.id}')">📏 Find My Fit</button>
           </div>
           <div class="size-btn-row">
             ${sizesEntries

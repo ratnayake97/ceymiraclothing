@@ -1,7 +1,14 @@
 export const SupabaseRest = {
   getCredentials() {
-    const url = (process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
-    const key = (process.env.SUPABASE_ANON_KEY || '').trim();
+    let url = (process.env.SUPABASE_URL || '').trim();
+    let key = (process.env.SUPABASE_ANON_KEY || '').trim();
+    if (url.includes('https://')) {
+      url = url.slice(url.indexOf('https://'));
+    }
+    url = url.replace(/\/$/, '');
+    if (key.includes('=') && !key.startsWith('eyJ') && !key.startsWith('sb_')) {
+      key = key.split('=').slice(1).join('=').trim();
+    }
     return { url, key, enabled: Boolean(url && key) };
   },
 

@@ -204,6 +204,20 @@ function setModalImage(idx) {
   if (p) StoreView.renderProductModal(p, modalState);
 }
 
+let touchStartX = 0;
+
+function handleGalleryTouchStart(e) {
+  touchStartX = e.changedTouches?.[0]?.screenX || 0;
+}
+
+function handleGalleryTouchEnd(e) {
+  const endX = e.changedTouches?.[0]?.screenX || 0;
+  const diff = touchStartX - endX;
+  if (Math.abs(diff) > 35) {
+    slideModalImage(diff > 0 ? 1 : -1);
+  }
+}
+
 function slideModalImage(delta) {
   const p = state.products.find((item) => item.id === modalState.productId);
   if (!p) return;
@@ -842,6 +856,8 @@ Object.assign(window, {
   openProductModal,
   setModalImage,
   slideModalImage,
+  handleGalleryTouchStart,
+  handleGalleryTouchEnd,
   setModalColor,
   setModalSize,
   addModalItemToBag,

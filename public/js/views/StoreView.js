@@ -91,7 +91,7 @@ export const StoreView = {
 
     document.getElementById('productModalBody').innerHTML = `
       <div>
-        <div class="modal-gallery-stage">
+        <div class="modal-gallery-stage" ontouchstart="handleGalleryTouchStart(event)" ontouchend="handleGalleryTouchEnd(event)">
           <img class="modal-main-img" src="${escapeHtml(activeImg)}" alt="${escapeHtml(p.name)}" />
           ${images.length > 1 ? `
             <button class="modal-arrow-btn prev" onclick="slideModalImage(-1)" title="Previous photo">‹</button>

@@ -77,10 +77,12 @@ VALUES ('ceymira-clothing-images', 'ceymira-clothing-images', true)
 ON CONFLICT (id) DO NOTHING;
 
 -- Allow public read & anon upload to product image bucket (for boutique storefront & admin)
+DROP POLICY IF EXISTS "Public Read Clothing Images" ON storage.objects;
 CREATE POLICY "Public Read Clothing Images"
 ON storage.objects FOR SELECT
 USING (bucket_id = 'ceymira-clothing-images');
 
+DROP POLICY IF EXISTS "Public Upload Clothing Images" ON storage.objects;
 CREATE POLICY "Public Upload Clothing Images"
 ON storage.objects FOR INSERT
 WITH CHECK (bucket_id = 'ceymira-clothing-images');
@@ -91,7 +93,14 @@ ALTER TABLE ceymira_clothing_orders ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ceymira_clothing_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ceymira_clothing_audit_logs ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Allow all on clothing products" ON ceymira_clothing_products;
 CREATE POLICY "Allow all on clothing products" ON ceymira_clothing_products FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Allow all on clothing orders" ON ceymira_clothing_orders;
 CREATE POLICY "Allow all on clothing orders" ON ceymira_clothing_orders FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Allow all on clothing settings" ON ceymira_clothing_settings;
 CREATE POLICY "Allow all on clothing settings" ON ceymira_clothing_settings FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Allow all on clothing audit logs" ON ceymira_clothing_audit_logs;
 CREATE POLICY "Allow all on clothing audit logs" ON ceymira_clothing_audit_logs FOR ALL USING (true) WITH CHECK (true);

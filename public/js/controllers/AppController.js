@@ -56,6 +56,50 @@ const I18N = {
   }
 };
 
+const DISTRICT_TOWNS = {
+  Colombo: ['Colombo 01-15', 'Nugegoda', 'Maharagama', 'Dehiwala', 'Mount Lavinia', 'Kottawa', 'Homagama', 'Malabe', 'Battaramulla', 'Rajagiriya', 'Moratuwa', 'Piliyandala', 'Kolonnawa', 'Kaduwela'],
+  Gampaha: ['Gampaha', 'Negombo', 'Kadawatha', 'Kiribathgoda', 'Wattala', 'Kelaniya', 'Ja-Ela', 'Ragama', 'Minuwangoda', 'Nittambuwa', 'Veyangoda', 'Divulapitiya'],
+  Kalutara: ['Kalutara', 'Panadura', 'Horana', 'Bandaragama', 'Beruwala', 'Aluthgama', 'Matugama', 'Wadduwa'],
+  Kandy: ['Kandy City', 'Peradeniya', 'Katugastota', 'Gampola', 'Kundasale', 'Digana', 'Nawalapitiya', 'Akurana', 'Pilimatalawa'],
+  Matale: ['Matale', 'Dambulla', 'Sigiriya', 'Galewela', 'Ukuwela', 'Rattota'],
+  'Nuwara Eliya': ['Nuwara Eliya', 'Hatton', 'Talawakelle', 'Ginigathena', 'Walapane', 'Ragala'],
+  Galle: ['Galle', 'Hikkaduwa', 'Ambalangoda', 'Unawatuna', 'Karapitiya', 'Elpitiya', 'Baddegama', 'Ahangama'],
+  Matara: ['Matara', 'Weligama', 'Akuressa', 'Dikwella', 'Hakmana', 'Kamburupitiya'],
+  Hambantota: ['Hambantota', 'Tangalle', 'Tissamaharama', 'Ambalantota', 'Beliatta', 'Walasmulla'],
+  Jaffna: ['Jaffna', 'Nallur', 'Chavakachcheri', 'Point Pedro', 'Chunnakam'],
+  Kilinochchi: ['Kilinochchi', 'Pallai', 'Poonakary'],
+  Mannar: ['Mannar', 'Murunkan', 'Nanattan'],
+  Vavuniya: ['Vavuniya', 'Cheddikulam', 'Nedunkeni'],
+  Mullaitivu: ['Mullaitivu', 'Puthukkudiyiruppu', 'Oddusuddan'],
+  Batticaloa: ['Batticaloa', 'Kattankudy', 'Eravur', 'Valaichchenai', 'Kaluvanchikudy'],
+  Ampara: ['Ampara', 'Kalmunai', 'Akkaraipattu', 'Sainthamaruthu', 'Uhana'],
+  Trincomalee: ['Trincomalee', 'Kinniya', 'Kantale', 'Mutur'],
+  Kurunegala: ['Kurunegala', 'Kuliyapitiya', 'Narammala', 'Pannala', 'Wariyapola', 'Mawathagama', 'Nikaweratiya', 'Alawwa'],
+  Puttalam: ['Puttalam', 'Chilaw', 'Wennappuwa', 'Marawila', 'Nattandiya', 'Dankotuwa'],
+  Anuradhapura: ['Anuradhapura', 'Kekirawa', 'Tambuttegama', 'Medawachchiya', 'Eppawala'],
+  Polonnaruwa: ['Polonnaruwa', 'Kaduruwela', 'Hingurakgoda', 'Medirigiriya'],
+  Badulla: ['Badulla', 'Bandarawela', 'Ella', 'Haputale', 'Welimada', 'Mahiyanganaya'],
+  Monaragala: ['Monaragala', 'Wellawaya', 'Bibile', 'Kataragama', 'Buttala'],
+  Ratnapura: ['Ratnapura', 'Embilipitiya', 'Balangoda', 'Pelmadulla', 'Eheliyagoda', 'Kuruwita'],
+  Kegalle: ['Kegalle', 'Mawanella', 'Warakapola', 'Rambukkana', 'Ruwanwella', 'Dehiowita']
+};
+
+function updateTownSuggestions() {
+  const district = document.getElementById('chkZone')?.value || 'Colombo';
+  const list = DISTRICT_TOWNS[district] || [];
+  const datalist = document.getElementById('townSuggestions');
+  if (datalist) {
+    datalist.innerHTML = list.map((t) => `<option value="${escapeHtml(t)}"></option>`).join('');
+  }
+}
+
+function onDistrictChange() {
+  const townInput = document.getElementById('chkTown');
+  if (townInput) townInput.value = '';
+  updateTownSuggestions();
+  renderCart();
+}
+
 async function initApp() {
   await Promise.all([StoreModel.loadSettings(), StoreModel.loadProducts()]);
   syncSettingsBanner();
@@ -63,6 +107,7 @@ async function initApp() {
   StoreView.renderCategoryPills(state.activeCategory);
   renderCatalog();
   renderStudio();
+  updateTownSuggestions();
   StoreView.renderCart(state);
   updateWishlistBadge();
   setupIdleAutoLock();
@@ -409,19 +454,21 @@ async function checkoutViaWhatsApp() {
   if (!state.cart.length) return;
   const customerName = document.getElementById('chkName').value.trim();
   const customerPhone = document.getElementById('chkPhone').value.trim();
+  const altPhone = document.getElementById('chkPhone2').value.trim();
+  const district = document.getElementById('chkZone').value || 'Colombo';
+  const homeTown = document.getElementById('chkTown').value.trim();
   const address = document.getElementById('chkAddress').value.trim();
-  const zone = document.getElementById('chkZone').value;
   const paymentMethod = document.getElementById('chkPayment').value;
 
-  if (!customerName || !customerPhone || !address) {
-    showToast('Please enter your Name, Phone, and Delivery Address');
+  if (!customerName || !customerPhone || !homeTown || !address) {
+    showToast('Please enter Name, Home Town, Delivery Address & Mobile 1');
     return;
   }
 
   const totalCount = state.cart.reduce((s, c) => s + c.qty, 0);
   const subtotal = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
   const threshold = Number(state.settings.freeDeliveryThreshold || 8500);
-  const baseDelivery = zone === 'colombo' ? Number(state.settings.colomboDeliveryFee) : Number(state.settings.outstationDeliveryFee);
+  const baseDelivery = district === 'Colombo' ? Number(state.settings.colomboDeliveryFee) : Number(state.settings.outstationDeliveryFee);
   const deliveryFee = subtotal >= threshold ? 0 : baseDelivery;
 
   let discount = 0;
@@ -437,7 +484,9 @@ async function checkoutViaWhatsApp() {
       body: JSON.stringify({
         customerName,
         customerPhone,
-        district: zone === 'colombo' ? 'Colombo' : 'Outstation',
+        altPhone,
+        district,
+        homeTown,
         address,
         paymentMethod,
         items: state.cart,
@@ -457,7 +506,7 @@ async function checkoutViaWhatsApp() {
     .map((c, i) => `${i + 1}. *${c.name}* (${c.size} | ${c.color}) × ${c.qty} = ${formatLkr(c.price * c.qty)}`)
     .join('\n');
 
-  const waMsg = `🌸 *CEYMIRA CLOTHING - NEW ORDER (${orderNumber})* 🌸\n\n*Items Ordered:*\n${itemLines}\n\n• Subtotal: ${formatLkr(subtotal)}\n• Savings: -${formatLkr(discount)}\n• Delivery: ${deliveryFee === 0 ? 'FREE' : formatLkr(deliveryFee)}\n• *Total: ${formatLkr(total)}*\n• Payment: ${paymentMethod}\n\n*Customer Details:*\n• Name: ${customerName}\n• Phone: ${customerPhone}\n• Address: ${address}`;
+  const waMsg = `🌸 *CEYMIRA CLOTHING - NEW ORDER (${orderNumber})* 🌸\n\n*Items Ordered:*\n${itemLines}\n\n• Subtotal: ${formatLkr(subtotal)}\n• Savings: -${formatLkr(discount)}\n• Delivery (${district}): ${deliveryFee === 0 ? 'FREE' : formatLkr(deliveryFee)}\n• *Total: ${formatLkr(total)}*\n• Payment: ${paymentMethod}\n\n*Customer Details:*\n• Name: ${customerName}\n• Mobile 1: ${customerPhone}${altPhone ? `\n• Mobile 2: ${altPhone}` : ''}\n• District: ${district}\n• Home Town: ${homeTown}\n• Address: ${address}`;
 
   openWhatsAppUrl(waMsg);
   state.cart = [];
@@ -872,6 +921,7 @@ Object.assign(window, {
   calculateFit,
   updateCartQty,
   renderCart,
+  onDistrictChange,
   checkoutViaWhatsApp,
   openWhatsAppConcierge,
   openAdminGate,

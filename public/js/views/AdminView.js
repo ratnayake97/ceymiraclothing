@@ -98,7 +98,7 @@ export const AdminView = {
         (o) => `
         <tr>
           <td><strong>${escapeHtml(o.orderNumber)}</strong><div class="muted" style="font-size:0.74rem;">${new Date(o.createdAt).toLocaleDateString()}</div></td>
-          <td><strong>${escapeHtml(o.customerName)}</strong><div class="muted" style="font-size:0.78rem;">${escapeHtml(o.customerPhone)} • ${escapeHtml(o.district)}</div></td>
+          <td><strong>${escapeHtml(o.customerName)}</strong><div class="muted" style="font-size:0.78rem;">${escapeHtml(o.customerPhone)}${o.altPhone ? ` / ${escapeHtml(o.altPhone)}` : ''}<br/>${escapeHtml(o.homeTown ? `${o.homeTown}, ` : '')}${escapeHtml(o.district)}</div></td>
           <td style="font-size:0.8rem;">${(o.items || []).map((i) => `${escapeHtml(i.name)} (${escapeHtml(i.size)}) ×${i.qty}`).join('<br/>')}</td>
           <td><strong>${formatLkr(o.total)}</strong><div class="muted" style="font-size:0.76rem;">${escapeHtml(o.paymentMethod)}</div></td>
           <td>

@@ -1880,3 +1880,10 @@ button, a, input, select, textarea {
     font-size: 0.82rem;
   }
 }
+
+/* Scrollable Checkout Panel for Smaller Screens */
+.cart-checkout {
+  max-height: 62dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}

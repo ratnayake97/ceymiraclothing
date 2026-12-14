@@ -235,9 +235,9 @@ export const StoreView = {
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
     `;
 
-    const zone = document.getElementById('chkZone').value;
+    const district = document.getElementById('chkZone').value || 'Colombo';
     const payment = document.getElementById('chkPayment').value;
-    const baseDelivery = zone === 'colombo' ? Number(state.settings.colomboDeliveryFee) : Number(state.settings.outstationDeliveryFee);
+    const baseDelivery = district === 'Colombo' ? Number(state.settings.colomboDeliveryFee) : Number(state.settings.outstationDeliveryFee);
     const deliveryFee = remaining === 0 ? 0 : baseDelivery;
 
     let discount = 0;
@@ -249,7 +249,7 @@ export const StoreView = {
     document.getElementById('cartTotals').innerHTML = `
       <div class="price-row"><span>Subtotal</span><span>${formatLkr(subtotal)}</span></div>
       ${discount > 0 ? `<div class="price-row discount-row"><span>Savings (Bundle / Bank Transfer)</span><span>- ${formatLkr(discount)}</span></div>` : ''}
-      <div class="price-row"><span>Delivery (${zone === 'colombo' ? 'Colombo' : 'Islandwide'})</span><span>${deliveryFee === 0 ? 'FREE' : formatLkr(deliveryFee)}</span></div>
+      <div class="price-row"><span>Delivery (${escapeHtml(district)})</span><span>${deliveryFee === 0 ? 'FREE' : formatLkr(deliveryFee)}</span></div>
       <div class="price-row total-row"><span>Total Payable</span><span>${formatLkr(grandTotal)}</span></div>
     `;
   }

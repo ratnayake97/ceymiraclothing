@@ -1,7 +1,7 @@
 // CEYMIRA CLOTHING - Cloud Database & Storage Sync Client (Supabase REST + Storage)
 const CLOUD_CONFIG_KEY = 'ceymira_clothing_cloud_config';
-const DEFAULT_SUPABASE_URL = 'https://juyvgdfwdawfkbixwgcw.supabase.co';
-const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_ksVXFPe1w6AjBrwjjzFeGQ_jbse3WZL';
+const DEFAULT_SUPABASE_URL = '';
+const DEFAULT_SUPABASE_ANON_KEY = '';
 const STORAGE_BUCKET = 'ceymira-clothing-images';
 
 export const CeymiraCloud = {

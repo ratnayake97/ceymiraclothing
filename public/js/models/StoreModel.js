@@ -39,6 +39,14 @@ export const StoreModel = {
       if (data.settings) {
         this.state.settings = { ...this.state.settings, ...data.settings };
       }
+      if (data.cloud?.url && data.cloud?.anonKey) {
+        CeymiraCloud.saveConfig(data.cloud.url, data.cloud.anonKey);
+        this.state.cloudConnected = Boolean(data.cloud.connected);
+        const pill = document.getElementById('cloudStatusPill');
+        if (pill) {
+          pill.textContent = data.cloud.connected ? '☁️ Cloud Connected' : '💾 Local + Cloud Ready';
+        }
+      }
     } catch (e) {
       console.error('Settings load error:', e);
     }

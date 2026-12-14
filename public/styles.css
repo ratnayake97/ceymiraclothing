@@ -2052,65 +2052,82 @@ body {
 }
 
 /* =========================================================
-   AUTHORITATIVE MOBILE RESPONSIVE FIXES (ZERO OVERFLOW)
+   COMPREHENSIVE MOBILE RESPONSIVE FIXES (iOS + ANDROID)
+   (Placed at end of stylesheet to guarantee cascade priority)
    ========================================================= */
 
-.hero-copy,
-.hero-visual,
-.studio-slots,
-.studio-summary,
-.product-card,
-.filter-toolbar,
-.section-head,
-.trust-item,
-.admin-top-bar {
+.hero-grid > *,
+.studio-layout > *,
+.product-modal-grid > *,
+.form-grid-2 > *,
+.trust-grid > *,
+.kpi-grid > * {
   min-width: 0;
 }
 
-@media (max-width: 900px) {
-  .hero-grid,
-  .studio-layout,
-  .product-modal-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .studio-slots {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (max-width: 768px) {
-  .form-grid-2 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .size-stock-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
   .container {
-    padding: 0 12px;
+    padding: 0 14px;
   }
 
+  /* Compact Single-Row Top Bar + Scrollable Nav */
+  .header-inner {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-sub {
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+  }
+
+  .lang-toggle {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+
+  .bag-trigger {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    gap: 6px;
+  }
+
+  /* Hero Mobile Spacing */
   .hero-section {
-    padding: 20px 0 18px;
+    padding: 22px 0 20px;
   }
 
   .hero-title {
     font-size: 1.85rem;
-    line-height: 1.12;
+    margin-bottom: 10px;
   }
 
   .hero-desc {
     font-size: 0.94rem;
+    line-height: 1.55;
     margin-bottom: 16px;
   }
 
-  .section-title {
-    font-size: 1.5rem;
+  .hero-feature-card {
+    max-width: 280px;
   }
 
-  /* Compact 2x2 Trust Strip on Mobile */
+  .hero-feature-card img {
+    height: 210px;
+  }
+
+  /* Compact Trust Strip (2x2) */
   .trust-strip {
     padding: 12px 0;
   }
@@ -2131,12 +2148,26 @@ body {
   }
 
   .trust-item strong {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
   }
 
   .trust-item p {
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     line-height: 1.3;
+  }
+
+  /* Catalog Header & Filters */
+  .catalog-section, .studio-section, .admin-section {
+    padding: 24px 0 72px;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+
+  .filter-toolbar {
+    margin-bottom: 16px;
+    gap: 10px;
   }
 
   /* 2-Column Mobile Product Cards */
@@ -2149,11 +2180,16 @@ body {
     top: 8px;
     left: 8px;
     gap: 4px;
+    max-width: calc(100% - 46px);
   }
 
   .badge {
     font-size: 0.6rem;
     padding: 2px 6px;
+  }
+
+  .badge-photos {
+    display: none;
   }
 
   .wishlist-btn {
@@ -2163,32 +2199,87 @@ body {
     height: 30px;
   }
 
-  .swatch-row .muted {
-    display: none;
+  .product-body {
+    padding: 10px;
   }
 
-  .card-actions {
-    grid-template-columns: minmax(0, 1fr) 34px;
-    gap: 6px;
-  }
-
-  .card-actions .btn-sm {
-    padding: 7px 6px;
-    font-size: 0.74rem;
+  .product-meta {
+    font-size: 0.62rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  /* Cart Drawer Mobile Smooth Scroll */
+  .product-title {
+    font-size: 0.84rem;
+    line-height: 1.3;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .swatch-row {
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  .swatch-row .muted {
+    display: none;
+  }
+
+  .price-block {
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .price-now {
+    font-size: 0.9rem;
+  }
+
+  .price-old {
+    font-size: 0.74rem;
+  }
+
+  /* Modals on Mobile */
+  .modal-backdrop {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .modal-card {
+    padding: 18px 14px;
+    border-radius: 18px 18px 14px 14px;
+    max-height: 92dvh;
+  }
+
+  .modal-main-img {
+    aspect-ratio: 1 / 1;
+    max-height: 290px;
+  }
+
+  .modal-title {
+    font-size: 1.35rem;
+  }
+
+  /* Cart Drawer: Smooth Single Scroll on Small Screens */
   .cart-drawer {
     width: 100vw;
+    right: -100vw;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cart-drawer.open {
+    right: 0;
   }
 
   .cart-items {
-    flex: 0 0 auto;
-    max-height: 34dvh;
+    flex: none;
+    overflow-y: visible;
+    padding: 12px 16px;
   }
 
   .cart-checkout {
@@ -2197,8 +2288,49 @@ body {
     padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
   }
 
-  /* Footer space above Floating WhatsApp */
-  .site-footer {
-    padding: 22px 0 calc(74px + env(safe-area-inset-bottom));
+  /* Admin KPI & Tables */
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .kpi-card {
+    padding: 12px;
+  }
+
+  .kpi-card strong {
+    font-size: 1.15rem;
+  }
+
+  .size-spec-table th, .size-spec-table td {
+    padding: 5px 4px;
+    font-size: 0.74rem;
+  }
+
+  .size-spec-table input {
+    min-width: 48px;
+    padding: 4px 6px;
+    font-size: 14px !important;
+  }
+
+  /* Compact Floating WhatsApp */
+  .wa-label {
+    display: none;
+  }
+
+  .floating-wa {
+    padding: 12px;
+    border-radius: 50%;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    right: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-sub {
+    display: none;
+  }
+  .product-grid {
+    gap: 8px;
   }
 }

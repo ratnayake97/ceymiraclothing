@@ -963,15 +963,20 @@ select, input, textarea {
 
 .modal-close {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 34px;
-  height: 34px;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
   cursor: pointer;
   font-size: 1rem;
+  display: grid;
+  place-items: center;
+  z-index: 30;
+  box-shadow: 0 4px 14px rgba(15, 41, 66, 0.14);
 }
 
 .modal-close.static {
@@ -2090,19 +2095,30 @@ html, body {
     gap: 8px;
   }
 
+  .brand-logo {
+    flex: 1;
+    min-width: 0;
+  }
+
   .brand-mark {
     width: 32px;
     height: 32px;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
+    flex-shrink: 0;
   }
 
   .brand-name {
-    font-size: 1.12rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
   }
 
   .brand-sub {
-    font-size: 0.54rem;
-    letter-spacing: 0.12em;
+    display: none;
+  }
+
+  .header-actions {
+    flex-shrink: 0;
+    gap: 6px;
   }
 
   .lang-toggle {
@@ -2282,11 +2298,31 @@ html, body {
     gap: 16px;
   }
 
-  /* Smooth Full-Scroll Cart Drawer on Mobile */
+  /* Smooth Full-Scroll Cart Drawer on Mobile (100% avoids 100vw scrollbar clipping) */
   .cart-drawer {
-    width: 100vw;
+    width: 100%;
+    max-width: 100%;
+    right: -105%;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .cart-drawer.open {
+    right: 0;
+  }
+
+  .site-footer {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .toast {
+    width: max-content;
+    max-width: calc(100% - 32px);
+    border-radius: 12px;
+    font-size: 0.8rem;
+    padding: 8px 14px;
+    text-align: center;
+    bottom: calc(68px + env(safe-area-inset-bottom));
   }
 
   .cart-items {

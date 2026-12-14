@@ -84,7 +84,12 @@ export const StoreView = {
 
   renderProductModal(p, modalState) {
     const colors = p.colors || [{ name: 'Default', hex: '#EDE6DB' }];
-    const sizesEntries = Object.entries(p.sizes || {});
+    const sizeOrder = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Free Size (S-L)', 'Plus Free (XL-2XL)', 'One Size'];
+    const sizesEntries = Object.entries(p.sizes || {}).sort((a, b) => {
+      const ia = sizeOrder.indexOf(a[0]);
+      const ib = sizeOrder.indexOf(b[0]);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
     const selectedStock = p.sizes?.[modalState.size] ?? 0;
     const images = getProductImages(p);
     const activeImg = images[modalState.imageIdx] || images[0];

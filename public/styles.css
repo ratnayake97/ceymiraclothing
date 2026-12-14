@@ -1887,3 +1887,21 @@ button, a, input, select, textarea {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
+
+/* Clean Editorial Polish & Studio Shuffle Animation */
+.hero-section {
+  padding: 36px 0 28px;
+}
+
+.trust-strip {
+  padding: 14px 0;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.studio-slot-card.shuffle-pop {
+  animation: fadeUpReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card {
+  box-shadow: 0 2px 14px rgba(28, 25, 23, 0.04);
+}

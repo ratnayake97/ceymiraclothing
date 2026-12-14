@@ -350,11 +350,30 @@ function setStudioSize(role, sz) {
 }
 
 function randomizeOutfit() {
+  let changed = false;
   ['top', 'bottom', 'accessory'].forEach((role) => {
     const pool = getStudioPool(role);
-    if (pool.length) state.studioIndices[role] = Math.floor(Math.random() * pool.length);
+    if (pool.length > 1) {
+      const current = state.studioIndices[role] % pool.length;
+      let next = Math.floor(Math.random() * pool.length);
+      if (next === current) {
+        next = (current + 1) % pool.length;
+      }
+      state.studioIndices[role] = next;
+      changed = true;
+    }
   });
   renderStudio();
+  document.querySelectorAll('.studio-slot-card').forEach((card) => {
+    card.classList.remove('shuffle-pop');
+    void card.offsetWidth;
+    card.classList.add('shuffle-pop');
+  });
+  showToast(
+    changed
+      ? `✨ Fresh outfit styled for you! (${state.settings.bundleDiscountPct || 10}% Bundle Off)`
+      : '✨ Styled with your available pieces! Add more Tops/Bottoms/Bags in Admin to unlock more mixes.'
+  );
 }
 
 function addOutfitToBag() {

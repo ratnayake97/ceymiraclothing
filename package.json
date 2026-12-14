@@ -1,0 +1,14 @@
+{
+  "name": "ceymiraclothing",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ceymira Clothing - MVC Boutique Storefront, Multi-Image Studio, Supabase Cloud Sync & Vercel Serverless Security",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["ceymiraclothing", "clothing", "mvc", "supabase", "vercel", "whatsapp-checkout"],
+  "license": "MIT"
+}

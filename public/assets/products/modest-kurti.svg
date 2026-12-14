@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#F6EEF0"/>
+  <circle cx="200" cy="235" r="145" fill="#FDF9FA" opacity="0.8"/>
+  <path d="M168 106 Q200 124 232 106 L278 158 L266 268 L244 268 L240 175 L235 215 L268 400 Q200 416 132 400 L165 215 L160 175 L156 268 L134 268 L122 158 Z" fill="#A37A83" stroke="#745159" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M180 116 Q200 156 220 116" fill="none" stroke="#F6E6E9" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <text x="200" y="452" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="#6E5158">NOOR MODEST KURTI</text>
+</svg>

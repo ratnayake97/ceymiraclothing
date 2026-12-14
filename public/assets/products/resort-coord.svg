@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#EFF2EE"/>
+  <circle cx="200" cy="235" r="145" fill="#F8FAF7" opacity="0.8"/>
+  <path d="M162 110 L186 105 L200 128 L214 105 L238 110 L272 155 L252 182 L235 162 L235 232 L165 232 L165 162 L148 182 L128 155 Z" fill="#5E7161" stroke="#3F4F42" stroke-width="2.5"/>
+  <path d="M165 244 L235 244 L252 385 L210 385 L200 298 L190 385 L148 385 Z" fill="#5E7161" stroke="#3F4F42" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="200" y1="128" x2="200" y2="232" stroke="#DCE4DC" stroke-width="2"/>
+  <text x="200" y="452" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="#465448">GALLE RESORT CO-ORD</text>
+</svg>

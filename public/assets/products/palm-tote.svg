@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#F4EFE7"/>
+  <circle cx="200" cy="235" r="145" fill="#FCF9F3" opacity="0.8"/>
+  <path d="M165 175 C165 112 235 112 235 175" fill="none" stroke="#8C6A45" stroke-width="7" stroke-linecap="round"/>
+  <path d="M126 175 L274 175 L254 352 Q200 364 146 352 Z" fill="#C8A97E" stroke="#8C6A45" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M135 215 L265 215 M140 255 L260 255 M144 295 L256 295" stroke="#B08E62" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M235 175 Q255 215 245 250 L232 238 Z" fill="#C26D53" stroke="#8C4733" stroke-width="1.5"/>
+  <text x="200" y="452" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="#6F583E">PALM TOTE &amp; SCARF</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#F3EFEA"/>
+  <circle cx="200" cy="235" r="145" fill="#FAF8F5" opacity="0.8"/>
+  <path d="M158 135 L242 135 L268 370 L212 370 L200 245 L188 370 L132 370 Z" fill="#2B2927" stroke="#141312" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="158" y="135" width="84" height="16" fill="#3D3A37"/>
+  <line x1="176" y1="152" x2="165" y2="365" stroke="#4D4945" stroke-width="1.5"/>
+  <line x1="224" y1="152" x2="235" y2="365" stroke="#4D4945" stroke-width="1.5"/>
+  <text x="200" y="452" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="#55504B">ARALIYA CULOTTES</text>
+</svg>

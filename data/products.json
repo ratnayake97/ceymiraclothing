@@ -1,0 +1,327 @@
+[
+  {
+    "id": "cey-g01",
+    "sku": "CEY-DR-001",
+    "name": "Serendib Breeze Linen Midi Dress",
+    "category": "Dresses",
+    "occasion": "Brunch & Casual",
+    "fabric": "100% Pure Linen",
+    "price": 5400,
+    "compareAtPrice": 6200,
+    "description": "Breathable Sri Lankan tropical linen midi dress with concealed side pockets, adjustable waist tie, and flattering A-line drape.",
+    "colors": [
+      {
+        "name": "Terracotta Rose",
+        "hex": "#C26D53"
+      },
+      {
+        "name": "Warm Ivory",
+        "hex": "#EDE6DB"
+      },
+      {
+        "name": "Sage Olive",
+        "hex": "#5E7161"
+      }
+    ],
+    "sizes": {
+      "XS": 4,
+      "S": 8,
+      "M": 10,
+      "L": 6,
+      "XL": 3
+    },
+    "outfitRole": "dress",
+    "isPreOrder": false,
+    "isFeatured": true,
+    "isNewArrival": true,
+    "image": "/uploads/ceymira-1797235478132-c08ce9.jpg",
+    "createdAt": "2026-12-14T07:54:11.634Z",
+    "updatedAt": "2026-12-14T08:04:38.135Z",
+    "images": [
+      "/uploads/ceymira-1797235478132-c08ce9.jpg"
+    ]
+  },
+  {
+    "id": "cey-g02",
+    "sku": "CEY-TP-002",
+    "name": "Kandy Ivory Wrap Cropped Top",
+    "category": "Tops & Blouses",
+    "occasion": "Office Chic",
+    "fabric": "Cotton Linen Blend",
+    "price": 3200,
+    "compareAtPrice": 3800,
+    "description": "Tailored wrap-front top with soft puff sleeves and tie-back waist. Pairs effortlessly with high-waisted trousers or skirts.",
+    "colors": [
+      {
+        "name": "Warm Ivory",
+        "hex": "#F3EDE2"
+      },
+      {
+        "name": "Blush Clay",
+        "hex": "#D8A294"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#3B2F2F"
+      }
+    ],
+    "sizes": {
+      "XS": 5,
+      "S": 9,
+      "M": 12,
+      "L": 7,
+      "XL": 4
+    },
+    "outfitRole": "top",
+    "isPreOrder": false,
+    "isFeatured": true,
+    "isNewArrival": true,
+    "image": "/assets/products/ivory-wrap-top.svg",
+    "createdAt": "2026-12-14T07:54:11.635Z",
+    "updatedAt": "2026-12-14T07:54:11.635Z",
+    "images": [
+      "/assets/products/ivory-wrap-top.svg"
+    ]
+  },
+  {
+    "id": "cey-g03",
+    "sku": "CEY-CO-003",
+    "name": "Galle Fort Resort Co-ord Set",
+    "category": "Co-ord Sets",
+    "occasion": "Resort & Beach",
+    "fabric": "Textured Viscose Linen",
+    "price": 6800,
+    "compareAtPrice": 7500,
+    "description": "Two-piece relaxed resort shirt and wide-leg drawstring pants designed for humid island days and weekend getaways.",
+    "colors": [
+      {
+        "name": "Sage Olive",
+        "hex": "#5E7161"
+      },
+      {
+        "name": "Sandstone",
+        "hex": "#D4C3AD"
+      },
+      {
+        "name": "Cocoa",
+        "hex": "#7A5445"
+      }
+    ],
+    "sizes": {
+      "XS": 3,
+      "S": 6,
+      "M": 8,
+      "L": 5,
+      "XL": 2
+    },
+    "outfitRole": "dress",
+    "isPreOrder": false,
+    "isFeatured": true,
+    "isNewArrival": false,
+    "image": "/assets/products/resort-coord.svg",
+    "createdAt": "2026-12-14T07:54:11.635Z",
+    "updatedAt": "2026-12-14T07:54:11.635Z",
+    "images": [
+      "/assets/products/resort-coord.svg"
+    ]
+  },
+  {
+    "id": "cey-g04",
+    "sku": "CEY-BT-004",
+    "name": "Araliya Pleated High-Waist Culottes",
+    "category": "Bottoms & Skirts",
+    "occasion": "Office Chic",
+    "fabric": "Stretch Crepe Cotton",
+    "price": 3900,
+    "compareAtPrice": 4400,
+    "description": "Structured high-rise pleated culottes with elasticated back waistband for all-day comfort from desk to dinner.",
+    "colors": [
+      {
+        "name": "Charcoal",
+        "hex": "#2B2927"
+      },
+      {
+        "name": "Mocha Tan",
+        "hex": "#A4846E"
+      },
+      {
+        "name": "Warm Ivory",
+        "hex": "#EDE6DB"
+      }
+    ],
+    "sizes": {
+      "XS": 4,
+      "S": 7,
+      "M": 9,
+      "L": 6,
+      "XL": 4
+    },
+    "outfitRole": "bottom",
+    "isPreOrder": false,
+    "isFeatured": false,
+    "isNewArrival": true,
+    "image": "/assets/products/pleated-culottes.svg",
+    "createdAt": "2026-12-14T07:54:11.635Z",
+    "updatedAt": "2026-12-14T07:54:11.635Z",
+    "images": [
+      "/assets/products/pleated-culottes.svg"
+    ]
+  },
+  {
+    "id": "cey-g05",
+    "sku": "CEY-MD-005",
+    "name": "Noor Embroidered Modest Maxi Kurti",
+    "category": "Modest & Ethnic",
+    "occasion": "Modest Everyday",
+    "fabric": "Soft Modal Cotton",
+    "price": 5900,
+    "compareAtPrice": 6600,
+    "description": "Full-length modest silhouette featuring delicate neckline embroidery, breathable full sleeves, and fluid movement.",
+    "colors": [
+      {
+        "name": "Dusty Mauve",
+        "hex": "#A37A83"
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#263248"
+      },
+      {
+        "name": "Emerald Pine",
+        "hex": "#2E4F46"
+      }
+    ],
+    "sizes": {
+      "S": 6,
+      "M": 10,
+      "L": 8,
+      "XL": 5,
+      "XXL": 3
+    },
+    "outfitRole": "dress",
+    "isPreOrder": true,
+    "isFeatured": true,
+    "isNewArrival": false,
+    "image": "/assets/products/modest-kurti.svg",
+    "createdAt": "2026-12-14T07:54:11.635Z",
+    "updatedAt": "2026-12-14T07:54:11.635Z",
+    "images": [
+      "/assets/products/modest-kurti.svg"
+    ]
+  },
+  {
+    "id": "cey-g06",
+    "sku": "CEY-SB-006",
+    "name": "Lotus Stretch Ready-to-Wear Saree Blouse",
+    "category": "Saree Blouses",
+    "occasion": "Wedding & Festive",
+    "fabric": "Silk-Finish Stretch Lycra",
+    "price": 2850,
+    "compareAtPrice": 3400,
+    "description": "Zero-tailoring hassle! Sculpted boat-neck stretch saree blouse with subtle gold piping. Free-size adaptive fit.",
+    "colors": [
+      {
+        "name": "Ruby Maroon",
+        "hex": "#7D2835"
+      },
+      {
+        "name": "Champagne Gold",
+        "hex": "#C7A76C"
+      },
+      {
+        "name": "Jet Black",
+        "hex": "#1F1D1B"
+      }
+    ],
+    "sizes": {
+      "Free Size (S-L)": 14,
+      "Plus Free (XL-2XL)": 8
+    },
+    "outfitRole": "top",
+    "isPreOrder": false,
+    "isFeatured": true,
+    "isNewArrival": true,
+    "image": "/assets/products/saree-blouse.svg",
+    "createdAt": "2026-12-14T07:54:11.635Z",
+    "updatedAt": "2026-12-14T07:54:11.635Z",
+    "images": [
+      "/assets/products/saree-blouse.svg"
+    ]
+  },
+  {
+    "id": "cey-g07",
+    "sku": "CEY-SK-007",
+    "name": "Ella Satin Bias-Cut Midi Skirt",
+    "category": "Bottoms & Skirts",
+    "occasion": "Wedding & Festive",
+    "fabric": "Matte Silk Satin",
+    "price": 3650,
+    "compareAtPrice": 4200,
+    "description": "Fluid bias-cut satin midi skirt with hidden zip and soft shimmer. Ideal for evening dinners and festive gatherings.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D8C3A5"
+      },
+      {
+        "name": "Terracotta Rose",
+        "hex": "#C26D53"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#3B2F2F"
+      }
+    ],
+    "sizes": {
+      "XS": 3,
+      "S": 7,
+      "M": 9,
+      "L": 5,
+      "XL": 2
+    },
+    "outfitRole": "bottom",
+    "isPreOrder": false,
+    "isFeatured": false,
+    "isNewArrival": true,
+    "image": "/assets/products/satin-skirt.svg",
+    "createdAt": "2026-12-14T07:54:11.635Z",
+    "updatedAt": "2026-12-14T07:54:11.635Z",
+    "images": [
+      "/assets/products/satin-skirt.svg"
+    ]
+  },
+  {
+    "id": "cey-g08",
+    "sku": "CEY-AC-008",
+    "name": "Ceymira Woven Palm Tote & Scarf Duo",
+    "category": "Accessories",
+    "occasion": "Resort & Beach",
+    "fabric": "Handwoven Straw & Silk Scarf",
+    "price": 2400,
+    "compareAtPrice": 2900,
+    "description": "Artisan woven tote paired with a detachable tropical silk-feel handle scarf. Elevates any casual or resort outfit.",
+    "colors": [
+      {
+        "name": "Natural Tan",
+        "hex": "#C8A97E"
+      },
+      {
+        "name": "Terracotta Trim",
+        "hex": "#C26D53"
+      }
+    ],
+    "sizes": {
+      "One Size": 15
+    },
+    "outfitRole": "accessory",
+    "isPreOrder": false,
+    "isFeatured": false,
+    "isNewArrival": true,
+    "image": "/assets/products/palm-tote.svg",
+    "createdAt": "2026-12-14T07:54:11.635Z",
+    "updatedAt": "2026-12-14T07:54:11.635Z",
+    "images": [
+      "/assets/products/palm-tote.svg"
+    ]
+  }
+]

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceymira Clothing | Modern Sri Lankan Girls Apparel &amp; Outfit Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    <span>✨ <strong id="annFreeText">Free Islandwide Delivery above LKR 8,500</strong> • <strong>5% Instant Off</strong> on Bank Transfers • Direct WhatsApp Concierge</span>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" onclick="navigateTo('shop'); return false;">
+        <span class="brand-mark">C</span>
+        <div class="brand-text">
+          <span class="brand-name">CEYMIRA</span>
+          <span class="brand-sub">CLOTHING • GIRLS EDITION</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <button class="nav-link active" data-view="shop" onclick="navigateTo('shop')" data-i18n="nav_shop">Collection</button>
+        <button class="nav-link" data-view="studio" onclick="navigateTo('studio')" data-i18n="nav_studio">Mix &amp; Match Studio</button>
+        <button class="nav-link" data-view="fit" onclick="openFitModal()" data-i18n="nav_fit">Find My Fit</button>
+        <button class="nav-link" data-view="wishlist" onclick="navigateTo('wishlist')">
+          <span data-i18n="nav_wishlist">Wishlist</span> <span class="pill-count" id="wishlistCount">0</span>
+        </button>
+        <button class="nav-link admin-pill" data-view="admin" onclick="openAdminGate()" data-i18n="nav_admin">Admin Studio</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()" title="Switch English / සිංහල">
+          EN / සිං
+        </button>
+        <button class="bag-trigger" onclick="toggleCart(true)">
+          <span class="bag-icon">🛍️</span>
+          <span data-i18n="bag_btn">Bag</span>
+          <span class="bag-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STOREFRONT VIEW -->
+  <main id="view-shop" class="view-section active">
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow" data-i18n="hero_eyebrow">CURATED FOR SRI LANKAN GIRLS</span>
+          <h1 class="hero-title" data-i18n="hero_title">Effortless Tropical Elegance, Tailored for Every Moment.</h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Discover breathable pure linens, ready-to-wear saree blouses, modest silhouettes, and mix-and-match co-ords. Order seamlessly in seconds via WhatsApp.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" onclick="document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'})" data-i18n="hero_cta1">Explore Girls Collection</button>
+            <button class="btn btn-outline" onclick="navigateTo('studio')" data-i18n="hero_cta2">✨ Try Mix &amp; Match Studio</button>
+          </div>
+          <div class="occasion-strip">
+            <span class="strip-label" data-i18n="shop_by_occasion">Shop by Mood:</span>
+            <button class="chip" onclick="quickFilterOccasion('Office Chic')">Office Chic</button>
+            <button class="chip" onclick="quickFilterOccasion('Brunch & Casual')">Brunch &amp; Casual</button>
+            <button class="chip" onclick="quickFilterOccasion('Wedding & Festive')">Wedding &amp; Festive</button>
+            <button class="chip" onclick="quickFilterOccasion('Modest Everyday')">Modest Everyday</button>
+            <button class="chip" onclick="quickFilterOccasion('Resort & Beach')">Resort &amp; Beach</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <div class="hero-feature-card">
+              <img src="/assets/products/linen-midi-dress.svg" alt="Ceymira Featured Linen Dress" />
+              <div class="hero-card-caption">
+                <span class="badge-new">NEW DROP</span>
+                <strong>Serendib Linen Collection</strong>
+                <span>Free Fit Guidance • Direct WhatsApp Checkout</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Props Strip -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon">📏</span>
+          <div>
+            <strong data-i18n="trust_fit_title">Smart Fit Finder</strong>
+            <p data-i18n="trust_fit_desc">Get your exact Ceymira size in 10 seconds</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">👗</span>
+          <div>
+            <strong data-i18n="trust_mix_title">Mix &amp; Match 10% Off</strong>
+            <p data-i18n="trust_mix_desc">Pair Top + Bottom + Bag in our Outfit Studio</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">💬</span>
+          <div>
+            <strong data-i18n="trust_wa_title">1-Click WhatsApp Order</strong>
+            <p data-i18n="trust_wa_desc">Instant order receipt &amp; friendly styling help</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🚚</span>
+          <div>
+            <strong data-i18n="trust_del_title">Islandwide Delivery</strong>
+            <p data-i18n="trust_del_desc">Bank Transfer 5% Off or Cash on Delivery</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Controls & Grid -->
+    <section class="catalog-section" id="catalogSection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">CEYMIRA GIRLS EDIT</span>
+            <h2 class="section-title" data-i18n="catalog_title">Latest Arrivals &amp; Essentials</h2>
+          </div>
+          <div class="search-wrap">
+            <input type="text" id="searchInput" placeholder="Search dresses, linen, saree blouse, SKU..." oninput="renderCatalog()" />
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="category-pills" id="categoryPills"></div>
+          <div class="filter-right">
+            <select id="occasionFilter" onchange="renderCatalog()">
+              <option value="All">All Occasions</option>
+              <option value="Office Chic">Office Chic</option>
+              <option value="Brunch & Casual">Brunch &amp; Casual</option>
+              <option value="Wedding & Festive">Wedding &amp; Festive</option>
+              <option value="Modest Everyday">Modest Everyday</option>
+              <option value="Resort & Beach">Resort &amp; Beach</option>
+            </select>
+            <select id="sortFilter" onchange="renderCatalog()">
+              <option value="featured">Sort: Featured</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MIX & MATCH OUTFIT STUDIO VIEW -->
+  <main id="view-studio" class="view-section">
+    <section class="studio-section">
+      <div class="container">
+        <div class="studio-header">
+          <div>
+            <span class="eyebrow">INTERACTIVE VIRTUAL LOOKBOOK</span>
+            <h2 class="section-title">Ceymira Mix &amp; Match Outfit Studio</h2>
+            <p class="muted">Pair a Top/Blouse, Bottom/Skirt, and Accessory together. Enjoy an automatic <strong id="studioBundlePct">10%</strong> Bundle Discount when you order 2 or more pieces!</p>
+          </div>
+          <button class="btn btn-outline" onclick="randomizeOutfit()">🎲 Surprise Me</button>
+        </div>
+
+        <div class="studio-layout">
+          <div class="studio-slots" id="studioSlots"></div>
+          <aside class="studio-summary card-panel">
+            <h3>Your Curated Look</h3>
+            <div id="studioSummaryList" class="studio-summary-list"></div>
+            <div class="studio-pricing">
+              <div class="price-row"><span>Original Total</span><span id="studioOrigTotal">LKR 0</span></div>
+              <div class="price-row discount-row"><span>Bundle Savings (<span id="studioDiscLabel">10%</span>)</span><span id="studioDiscount">- LKR 0</span></div>
+              <div class="price-row total-row"><span>Outfit Total</span><span id="studioFinalTotal">LKR 0</span></div>
+            </div>
+            <div class="studio-actions">
+              <button class="btn btn-primary full-width" onclick="addOutfitToBag()">🛍️ Add Outfit to Bag</button>
+              <button class="btn btn-whatsapp full-width" onclick="sendOutfitToWhatsApp()">💬 Send Look to WhatsApp</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WISHLIST VIEW -->
+  <main id="view-wishlist" class="view-section">
+    <section class="catalog-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">SAVED FAVORITES</span>
+            <h2 class="section-title">Your Ceymira Wishlist</h2>
+          </div>
+          <button class="btn btn-outline" onclick="navigateTo('shop')">← Back to Collection</button>
+        </div>
+        <div class="product-grid" id="wishlistGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADMIN STUDIO VIEW (FULL CRUD + ORDERS + SETTINGS) -->
+  <main id="view-admin" class="view-section">
+    <section class="admin-section">
+      <div class="container">
+        <div class="admin-top-bar">
+          <div>
+            <span class="eyebrow">CEYMIRA MANAGEMENT CONSOLE</span>
+            <h2 class="section-title">Admin Studio &amp; Inventory CRUD</h2>
+          </div>
+          <div class="admin-top-actions">
+            <span class="status-pill status-ok" id="cloudStatusPill">💾 Local + Cloud Ready</span>
+            <button class="btn btn-outline" onclick="lockAdminStudio()">🔒 Lock Studio</button>
+            <button class="btn btn-outline" onclick="navigateTo('shop')">👁️ View Storefront</button>
+            <button class="btn btn-primary" onclick="openProductForm()">+ Add New Girls Item</button>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="kpi-grid" id="adminKpis"></div>
+
+        <!-- Admin Tabs -->
+        <div class="admin-tabs">
+          <button class="tab-btn active" data-tab="inventory" onclick="switchAdminTab('inventory')">📦 Inventory (CRUD)</button>
+          <button class="tab-btn" data-tab="orders" onclick="switchAdminTab('orders')">💬 WhatsApp Orders</button>
+          <button class="tab-btn" data-tab="cloud" onclick="switchAdminTab('cloud')">☁️ Cloud &amp; Vercel</button>
+          <button class="tab-btn" data-tab="security" onclick="switchAdminTab('security')">🛡️ Security &amp; Audit</button>
+          <button class="tab-btn" data-tab="settings" onclick="switchAdminTab('settings')">⚙️ Store Settings</button>
+        </div>
+
+        <!-- Tab 1: Inventory CRUD -->
+        <div id="admin-tab-inventory" class="admin-tab-panel active">
+          <div class="admin-toolbar">
+            <input type="text" id="adminSearch" placeholder="Filter by product name, SKU, or category..." oninput="renderAdminInventory()" />
+            <select id="adminCategoryFilter" onchange="renderAdminInventory()">
+              <option value="All">All Categories</option>
+              <option value="Dresses">Dresses</option>
+              <option value="Tops & Blouses">Tops &amp; Blouses</option>
+              <option value="Co-ord Sets">Co-ord Sets</option>
+              <option value="Bottoms & Skirts">Bottoms &amp; Skirts</option>
+              <option value="Modest & Ethnic">Modest &amp; Ethnic</option>
+              <option value="Saree Blouses">Saree Blouses</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category &amp; Occasion</th>
+                  <th>Price (LKR)</th>
+                  <th>Stock Breakdown</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminInventoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: WhatsApp Orders -->
+        <div id="admin-tab-orders" class="admin-tab-panel">
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Customer</th>
+                  <th>Items Ordered</th>
+                  <th>Payment &amp; Total</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Cloud & Vercel Setup -->
+        <div id="admin-tab-cloud" class="admin-tab-panel">
+          <div class="settings-card">
+            <span class="eyebrow">SUPABASE CLOUD STORAGE &amp; DATABASE</span>
+            <h3 class="modal-title">Cloud Sync &amp; Free Vercel Hosting</h3>
+            <p class="muted" style="margin-bottom:16px;">Connect Supabase for permanent cloud database + multi-image storage across all devices, and deploy free to Vercel.</p>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Supabase Project URL</label>
+                <input type="text" id="cloudUrl" placeholder="https://your-project.supabase.co" />
+              </div>
+              <div class="form-group">
+                <label>Supabase Anon / Publishable Key</label>
+                <input type="text" id="cloudKey" placeholder="sb_publishable_..." />
+              </div>
+            </div>
+            <div class="form-actions" style="justify-content:flex-start; margin-top:14px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="saveAndTestCloud()">☁️ Save &amp; Test Cloud Connection</button>
+              <button class="btn btn-outline" onclick="syncLocalToCloud()">🔄 Push All Products to Cloud</button>
+              <button class="btn btn-outline" onclick="copySupabaseSchema()">📋 Copy SQL Schema</button>
+            </div>
+            <div id="cloudTestResult" class="fit-result-box" style="display:none; margin-top:14px;"></div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Security & Audit Log -->
+        <div id="admin-tab-security" class="admin-tab-panel">
+          <div class="form-grid-2" style="margin-bottom:20px;">
+            <div class="settings-card">
+              <span class="eyebrow">CRYPTOGRAPHIC SESSION</span>
+              <h3>Active Security Protections</h3>
+              <ul class="security-list">
+                <li>✅ <strong>HMAC-SHA256 JWT Auth:</strong> Bearer token required for all CRUD &amp; Settings mutations.</li>
+                <li>✅ <strong>SHA-256 + Pepper PIN Hashing:</strong> PINs are never stored in plain text.</li>
+                <li>✅ <strong>Brute-Force Rate Limiter:</strong> 5 failed attempts trigger a 60s lockout.</li>
+                <li>✅ <strong>Auto-Lock Idle Timer:</strong> Studio locks automatically after 5 minutes of inactivity.</li>
+                <li>✅ <strong>Vercel HTTP Headers:</strong> HSTS, XSS, Frame &amp; Sniffing protection enabled.</li>
+              </ul>
+            </div>
+            <div class="settings-card">
+              <span class="eyebrow">UPDATE CREDENTIALS</span>
+              <h3>Change Admin PIN</h3>
+              <form onsubmit="changeAdminPinSecure(event)" style="margin-top:10px;">
+                <div class="form-group">
+                  <label>New Admin PIN (4–20 characters)</label>
+                  <input type="password" id="secNewPin" minlength="4" maxlength="20" placeholder="Enter new secure PIN" required />
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top:12px;">🔐 Update &amp; Hash PIN</button>
+              </form>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Event</th>
+                  <th>Actor</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="adminAuditBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 5: Store Settings -->
+        <div id="admin-tab-settings" class="admin-tab-panel">
+          <form id="settingsForm" class="settings-card" onsubmit="saveSettings(event)">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Store Name</label>
+                <input type="text" id="setStoreName" required />
+              </div>
+              <div class="form-group">
+                <label>Store WhatsApp Number (with country code, e.g. 94771234567)</label>
+                <input type="text" id="setWhatsapp" placeholder="94771234567" required />
+              </div>
+              <div class="form-group">
+                <label>Colombo Delivery Fee (LKR)</label>
+                <input type="number" id="setColomboFee" min="0" required />
+              </div>
+              <div class="form-group">
+                <label>Outstation Delivery Fee (LKR)</label>
+                <input type="number" id="setOutstationFee" min="0" required />
+              </div>
+              <div class="form-group">
+                <label>Free Delivery Threshold (LKR)</label>
+                <input type="number" id="setFreeThreshold" min="0" required />
+              </div>
+              <div class="form-group">
+                <label>Bank Transfer Instant Discount (%)</label>
+                <input type="number" id="setBankDiscount" min="0" max="50" required />
+              </div>
+              <div class="form-group">
+                <label>Outfit Studio Bundle Discount (%)</label>
+                <input type="number" id="setBundleDiscount" min="0" max="50" required />
+              </div>
+              <div class="form-group">
+                <label>New Admin PIN (leave blank to keep current)</label>
+                <input type="password" id="setAdminPin" placeholder="••••" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Store Settings</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRODUCT QUICK VIEW & FIT MODAL -->
+  <div class="modal-backdrop" id="productModal" onclick="closeModalOnBackdrop(event, 'productModal')">
+    <div class="modal-card modal-lg">
+      <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+      <div class="product-modal-grid" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- FIND MY FIT MODAL -->
+  <div class="modal-backdrop" id="fitModal" onclick="closeModalOnBackdrop(event, 'fitModal')">
+    <div class="modal-card modal-md">
+      <button class="modal-close" onclick="closeModal('fitModal')">✕</button>
+      <span class="eyebrow">SMART SIZE RECOMMENDER</span>
+      <h3 class="modal-title">Find Your Exact Ceymira Fit</h3>
+      <p class="muted">Enter your measurements to get an instant size recommendation and minimize exchanges.</p>
+      <div class="form-grid-2" style="margin-top: 16px;">
+        <div class="form-group">
+          <label>Height (cm) — e.g. 160</label>
+          <input type="number" id="fitHeight" value="160" min="135" max="190" />
+        </div>
+        <div class="form-group">
+          <label>Weight (kg) — e.g. 54</label>
+          <input type="number" id="fitWeight" value="54" min="35" max="120" />
+        </div>
+        <div class="form-group">
+          <label>Bust / Chest (inches, optional)</label>
+          <input type="number" id="fitBust" placeholder="e.g. 34" min="28" max="52" />
+        </div>
+        <div class="form-group">
+          <label>Fit Preference</label>
+          <select id="fitPref">
+            <option value="regular">Regular / Tailored</option>
+            <option value="fitted">Snug / Fitted</option>
+            <option value="relaxed">Relaxed / Modest</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary full-width" style="margin-top: 14px;" onclick="calculateFit()">Calculate My Ceymira Size</button>
+      <div id="fitResultBox" class="fit-result-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN PIN GATE MODAL -->
+  <div class="modal-backdrop" id="pinModal" onclick="closeModalOnBackdrop(event, 'pinModal')">
+    <div class="modal-card modal-sm">
+      <button class="modal-close" onclick="closeModal('pinModal')">✕</button>
+      <span class="eyebrow">OWNER ACCESS</span>
+      <h3 class="modal-title">Enter Admin PIN</h3>
+      <p class="muted">Default PIN is <code>1234</code> (you can change it anytime in Store Settings).</p>
+      <form onsubmit="verifyAdminPin(event)" style="margin-top: 14px;">
+        <div class="form-group">
+          <input type="password" id="adminPinInput" placeholder="Enter PIN (e.g. 1234)" required autofocus />
+        </div>
+        <p id="pinError" class="error-text" style="display:none;">Incorrect PIN. Please try again.</p>
+        <button type="submit" class="btn btn-primary full-width" style="margin-top: 10px;">Unlock Admin Studio</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT PRODUCT CRUD MODAL -->
+  <div class="modal-backdrop" id="crudModal" onclick="closeModalOnBackdrop(event, 'crudModal')">
+    <div class="modal-card modal-lg">
+      <button class="modal-close" onclick="closeModal('crudModal')">✕</button>
+      <span class="eyebrow">INVENTORY CRUD</span>
+      <h3 class="modal-title" id="crudModalTitle">Add New Girls Item</h3>
+      <form id="crudForm" onsubmit="submitProductCrud(event)">
+        <input type="hidden" id="crudId" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Item Name *</label>
+            <input type="text" id="crudName" placeholder="e.g. Lotus Linen Midi Dress" required />
+          </div>
+          <div class="form-group">
+            <label>SKU Code</label>
+            <input type="text" id="crudSku" placeholder="e.g. CEY-DR-009" />
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="crudCategory" required>
+              <option value="Dresses">Dresses</option>
+              <option value="Tops & Blouses">Tops &amp; Blouses</option>
+              <option value="Co-ord Sets">Co-ord Sets</option>
+              <option value="Bottoms & Skirts">Bottoms &amp; Skirts</option>
+              <option value="Modest & Ethnic">Modest &amp; Ethnic</option>
+              <option value="Saree Blouses">Saree Blouses</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Occasion</label>
+            <select id="crudOccasion">
+              <option value="Brunch & Casual">Brunch &amp; Casual</option>
+              <option value="Office Chic">Office Chic</option>
+              <option value="Wedding & Festive">Wedding &amp; Festive</option>
+              <option value="Modest Everyday">Modest Everyday</option>
+              <option value="Resort & Beach">Resort &amp; Beach</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Selling Price (LKR) *</label>
+            <input type="number" id="crudPrice" min="100" required />
+          </div>
+          <div class="form-group">
+            <label>Compare-At / Old Price (LKR, optional)</label>
+            <input type="number" id="crudComparePrice" min="0" placeholder="Shows discount %" />
+          </div>
+          <div class="form-group">
+            <label>Fabric / Material</label>
+            <input type="text" id="crudFabric" placeholder="e.g. 100% Pure Linen" />
+          </div>
+          <div class="form-group">
+            <label>Mix &amp; Match Studio Role</label>
+            <select id="crudOutfitRole">
+              <option value="dress">Full Dress / Co-ord</option>
+              <option value="top">Top / Saree Blouse</option>
+              <option value="bottom">Bottom / Skirt</option>
+              <option value="accessory">Bag / Accessory</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 12px;">
+          <label>Description</label>
+          <textarea id="crudDesc" rows="2" placeholder="Describe fit, fabric feel, and styling notes..."></textarea>
+        </div>
+
+        <div class="form-group" style="margin-top: 12px;">
+          <label>Product Photos (Add Multiple Photos — Upload from PC or Add URLs)</label>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <input type="file" id="crudImageFile" accept="image/*" multiple onchange="previewCrudFiles(event)" />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="crudImageUrl" placeholder="Paste image URL & click Add" style="flex:1;" />
+              <button type="button" class="btn btn-outline btn-sm" onclick="addCrudImageUrl()">+ Add URL</button>
+            </div>
+          </div>
+          <div id="crudImagesPreview" class="crud-images-grid"></div>
+        </div>
+
+        <div class="form-group" style="margin-top: 12px;">
+          <label>Stock Quantities by Size (leave 0 if unavailable)</label>
+          <div class="size-stock-grid">
+            <div><span>XS</span><input type="number" id="szXS" min="0" value="0" /></div>
+            <div><span>S</span><input type="number" id="szS" min="0" value="5" /></div>
+            <div><span>M</span><input type="number" id="szM" min="0" value="8" /></div>
+            <div><span>L</span><input type="number" id="szL" min="0" value="5" /></div>
+            <div><span>XL</span><input type="number" id="szXL" min="0" value="2" /></div>
+            <div><span>Free Size</span><input type="number" id="szFree" min="0" value="0" /></div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 12px;">
+          <label>Colors (comma-separated, e.g. Terracotta Rose:#C26D53, Warm Ivory:#EDE6DB)</label>
+          <input type="text" id="crudColors" value="Terracotta Rose:#C26D53, Warm Ivory:#EDE6DB, Sage Olive:#5E7161" />
+        </div>
+
+        <div class="checkbox-row" style="margin-top: 12px;">
+          <label><input type="checkbox" id="crudNew" checked /> New Arrival</label>
+          <label><input type="checkbox" id="crudFeatured" /> Featured</label>
+          <label><input type="checkbox" id="crudPreOrder" /> Pre-Order (Made to Order)</label>
+        </div>
+
+        <div class="form-actions" style="margin-top: 18px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('crudModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="crudSaveBtn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER SHOPPING BAG & WHATSAPP CHECKOUT DRAWER -->
+  <div class="drawer-backdrop" id="cartBackdrop" onclick="toggleCart(false)"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <div>
+        <h3>Your Ceymira Bag</h3>
+        <span class="muted" id="cartSubtitle">0 items selected</span>
+      </div>
+      <button class="modal-close static" onclick="toggleCart(false)">✕</button>
+    </div>
+
+    <div class="free-delivery-bar" id="freeDeliveryBar"></div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-checkout" id="cartCheckout">
+      <div class="checkout-fields">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" id="chkName" placeholder="e.g. Dilini Perera" />
+          </div>
+          <div class="form-group">
+            <label>WhatsApp / Phone *</label>
+            <input type="tel" id="chkPhone" placeholder="077 123 4567" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Delivery Zone</label>
+            <select id="chkZone" onchange="renderCart()">
+              <option value="colombo">Colombo &amp; Suburbs</option>
+              <option value="outstation">Islandwide (Outstation)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select id="chkPayment" onchange="renderCart()">
+              <option value="Bank Transfer">Bank Transfer (5% Off!)</option>
+              <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Delivery Address *</label>
+          <input type="text" id="chkAddress" placeholder="House No, Street, City" />
+        </div>
+      </div>
+
+      <div class="cart-totals" id="cartTotals"></div>
+
+      <button class="btn btn-whatsapp full-width" onclick="checkoutViaWhatsApp()">
+        💬 Confirm &amp; Order via WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Floating WhatsApp Concierge Button -->
+  <button class="floating-wa" onclick="openWhatsAppConcierge()" title="Chat with Ceymira Stylist on WhatsApp">
+    <span>💬</span>
+    <span class="wa-label">Stylist Help</span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CEYMIRA CLOTHING</strong>
+        <p class="muted">Curated Girls Apparel • Colombo &amp; Islandwide Delivery • Direct WhatsApp Boutique</p>
+      </div>
+      <div class="footer-links">
+        <button onclick="openFitModal()">Size &amp; Fit Guide</button>
+        <button onclick="navigateTo('studio')">Mix &amp; Match Studio</button>
+        <button onclick="openAdminGate()">Owner Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/controllers/AppController.js"></script>
+</body>
+</html>

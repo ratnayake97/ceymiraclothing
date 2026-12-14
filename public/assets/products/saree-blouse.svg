@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#F8F0EE"/>
+  <circle cx="200" cy="235" r="145" fill="#FFFDFB" opacity="0.75"/>
+  <path d="M150 148 Q200 176 250 148 L295 190 L272 228 L244 205 L236 280 L164 280 L156 205 L128 228 L105 190 Z" fill="#7D2835" stroke="#521620" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M150 148 Q200 176 250 148" fill="none" stroke="#D9B675" stroke-width="3.5"/>
+  <path d="M164 275 Q200 282 236 275" fill="none" stroke="#D9B675" stroke-width="2.5"/>
+  <text x="200" y="452" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="#6D323B">LOTUS SAREE BLOUSE</text>
+</svg>

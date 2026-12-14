@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5EFE8"/>
+      <stop offset="100%" stop-color="#E7DDD2"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg2)"/>
+  <circle cx="200" cy="235" r="145" fill="#FFFFFF" opacity="0.6"/>
+  <path d="M155 128 L178 122 L200 165 L222 122 L245 128 L285 178 L262 212 L240 190 L236 285 L164 285 L160 190 L138 212 L115 178 Z" fill="#FBF8F3" stroke="#B6A593" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M178 122 L218 228 M222 122 L172 248" stroke="#D1C2B0" stroke-width="2"/>
+  <path d="M164 275 Q200 286 236 275" fill="none" stroke="#C26D53" stroke-width="3"/>
+  <text x="200" y="452" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="#6B5B51">KANDY WRAP TOP</text>
+</svg>

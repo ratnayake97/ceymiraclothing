@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#F5EFE6"/>
+  <circle cx="200" cy="235" r="145" fill="#FCF9F4" opacity="0.8"/>
+  <path d="M162 140 L238 140 L278 378 Q200 398 122 378 Z" fill="#D8C3A5" stroke="#9C8464" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M180 155 Q195 265 170 375 M218 155 Q208 265 232 375" fill="none" stroke="#EFE4D4" stroke-width="2"/>
+  <text x="200" y="452" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="#6F5E48">ELLA SATIN SKIRT</text>
+</svg>

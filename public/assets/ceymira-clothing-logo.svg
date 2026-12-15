@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" fill="none">
+  <rect width="420" height="260" rx="20" fill="#F5F9FD"/>
+  <defs>
+    <linearGradient id="ceymiraSkyFull" x1="120" y1="130" x2="300" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2942"/>
+      <stop offset="55%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(150, 24)" stroke="url(#ceymiraSkyFull)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 8 C46 28 46 62 60 80 C74 62 74 28 60 8 Z"/>
+    <path d="M60 80 C38 66 30 40 38 18 C48 30 56 54 60 80 Z"/>
+    <path d="M60 80 C82 66 90 40 82 18 C72 30 64 54 60 80 Z"/>
+    <path d="M60 80 C28 74 16 52 20 30 C34 38 48 56 60 80 Z"/>
+    <path d="M60 80 C92 74 104 52 100 30 C86 38 72 56 60 80 Z"/>
+    <path d="M60 80 C24 82 8 68 8 48 C24 50 42 62 60 80 Z"/>
+    <path d="M60 80 C96 82 112 68 112 48 C96 50 78 62 60 80 Z"/>
+  </g>
+  <text x="210" y="168" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="40" font-weight="600" letter-spacing="8" fill="#0F2942">CEYMIRA</text>
+  <text x="210" y="202" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="600" letter-spacing="6" fill="#0284C7">CLOTHING • GIRLS EDITION</text>
+</svg>

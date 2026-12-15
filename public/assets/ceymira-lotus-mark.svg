@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" fill="none">
+  <defs>
+    <linearGradient id="ceymiraSkyGrad" x1="10" y1="88" x2="110" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2942"/>
+      <stop offset="55%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#ceymiraSkyGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Center Lotus Petal -->
+    <path d="M60 8 C46 28 46 62 60 80 C74 62 74 28 60 8 Z"/>
+    <!-- Inner Left & Right Petals -->
+    <path d="M60 80 C38 66 30 40 38 18 C48 30 56 54 60 80 Z"/>
+    <path d="M60 80 C82 66 90 40 82 18 C72 30 64 54 60 80 Z"/>
+    <!-- Middle Left & Right Petals -->
+    <path d="M60 80 C28 74 16 52 20 30 C34 38 48 56 60 80 Z"/>
+    <path d="M60 80 C92 74 104 52 100 30 C86 38 72 56 60 80 Z"/>
+    <!-- Outer Base Petals -->
+    <path d="M60 80 C24 82 8 68 8 48 C24 50 42 62 60 80 Z"/>
+    <path d="M60 80 C96 82 112 68 112 48 C96 50 78 62 60 80 Z"/>
+  </g>
+</svg>

@@ -2614,3 +2614,41 @@ html, body {
     display: none;
   }
 }
+
+/* Fix Hero Showcase Image Cropping & Floating Pill Placement */
+.hero-editorial-frame .hero-feature-card {
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hero-editorial-frame .hero-feature-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero-float-pill {
+  bottom: -16px;
+  left: auto;
+  right: 16px;
+}
+
+@media (max-width: 768px) {
+  .hero-editorial-frame .hero-feature-card {
+    max-width: 100%;
+  }
+  .hero-editorial-frame .hero-feature-card img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .hero-float-pill {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: -14px;
+  }
+}

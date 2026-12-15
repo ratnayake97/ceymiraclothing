@@ -38,6 +38,7 @@ export const StoreView = {
           <button class="wishlist-btn ${isWished ? 'wished' : ''}" onclick="event.stopPropagation(); toggleWishlist('${p.id}')" title="Save to Wishlist">
             <svg class="ui-icon ui-icon-sm" style="fill:${isWished ? 'currentColor' : 'none'};" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           </button>
+          <span class="card-quick-pill">Quick View &amp; Fit</span>
         </div>
         <div class="product-body">
           <div class="product-meta">${escapeHtml(p.category)} • ${escapeHtml(p.occasion)}</div>
@@ -67,7 +68,36 @@ export const StoreView = {
   renderCatalog(list, state) {
     const grid = document.getElementById('productGrid');
     if (!list.length) {
-      grid.innerHTML = `<div class="card-panel" style="grid-column:1/-1; text-align:center; padding:36px 20px;"><strong>New Frocks &amp; Blouses Dropping Soon!</strong><p class="muted" style="margin-top:6px;">No items match right now. Store owner can add new Frocks &amp; Blouses from Admin Studio.</p></div>`;
+      grid.innerHTML = `
+        <div class="editorial-empty-state">
+          <div class="empty-hero-banner">
+            <span class="eyebrow">SEASON LAUNCH • CEYMIRA GIRLS</span>
+            <h3>New Frocks &amp; Blouses Collection Arriving</h3>
+            <p class="muted">Our curated pure-linen frocks, tailored office blouses, and ready-to-wear saree blouses are being uploaded. Message our stylist for early previews or custom pre-orders.</p>
+            <div class="empty-cta-row">
+              <button class="btn btn-whatsapp" onclick="openWhatsAppConcierge()">💬 Message Stylist on WhatsApp</button>
+              <button class="btn btn-outline" onclick="openFitModal()">📏 Check My Size First</button>
+            </div>
+          </div>
+          <div class="empty-preview-grid">
+            <div class="preview-tile" onclick="setCategory('Frocks')">
+              <img src="/assets/products/linen-midi-dress.svg" alt="Frocks" />
+              <div><strong>Linen &amp; Casual Frocks</strong><span>Breathable island silhouettes</span></div>
+            </div>
+            <div class="preview-tile" onclick="setCategory('Blouses')">
+              <img src="/assets/products/ivory-wrap-top.svg" alt="Blouses" />
+              <div><strong>Chic Office Blouses</strong><span>Effortless desk-to-dinner cuts</span></div>
+            </div>
+            <div class="preview-tile" onclick="setCategory('Saree Blouses')">
+              <img src="/assets/products/saree-blouse.svg" alt="Saree Blouses" />
+              <div><strong>Ready-to-Wear Saree Blouses</strong><span>Adaptive stretch comfort</span></div>
+            </div>
+            <div class="preview-tile" onclick="setCategory('Co-ord Sets')">
+              <img src="/assets/products/resort-coord.svg" alt="Co-ord Sets" />
+              <div><strong>Resort Co-ord Sets</strong><span>10% Off in Mix &amp; Match</span></div>
+            </div>
+          </div>
+        </div>`;
       return;
     }
     grid.innerHTML = list.map((p) => this.buildProductCardHtml(p, state)).join('');

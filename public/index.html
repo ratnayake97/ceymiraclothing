@@ -78,7 +78,8 @@
           </div>
         </div>
         <div class="hero-visual">
-          <div class="hero-card-stack">
+          <div class="hero-editorial-frame">
+            <div class="hero-glow"></div>
             <div class="hero-feature-card">
               <img src="/assets/ceymira-clothing-brand.jpg" alt="Ceymira Frocks &amp; Blouses Collection" />
               <div class="hero-card-caption">
@@ -86,6 +87,10 @@
                 <strong>Ceymira Frocks &amp; Blouses</strong>
                 <span>Tailored Fits • Direct WhatsApp Ordering</span>
               </div>
+            </div>
+            <div class="hero-float-pill">
+              <span class="float-dot"></span>
+              <span>25-District Islandwide Delivery</span>
             </div>
           </div>
         </div>
@@ -143,7 +148,8 @@
             <h2 class="section-title" data-i18n="catalog_title">Latest Arrivals &amp; Essentials</h2>
           </div>
           <div class="search-wrap">
-            <input type="text" id="searchInput" placeholder="Search dresses, linen, saree blouse, SKU..." oninput="renderCatalog()" />
+            <svg class="ui-icon ui-icon-sm search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="searchInput" placeholder="Search frocks, blouses, fabric, SKU..." oninput="renderCatalog()" />
           </div>
         </div>
 
@@ -703,16 +709,26 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast"></div>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>CEYMIRA CLOTHING</strong>
-        <p class="muted">Curated Girls Apparel • Colombo &amp; Islandwide Delivery • Direct WhatsApp Boutique</p>
+  <footer class="site-footer luxury-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+          <img src="/assets/ceymira-lotus-mark.svg" alt="Ceymira Lotus" style="width:36px; height:28px; filter:brightness(0) invert(1);" />
+          <strong style="letter-spacing:0.14em; font-size:1.05rem;">CEYMIRA CLOTHING</strong>
+        </div>
+        <p class="footer-copy">Curated Sri Lankan Girls Frocks, Blouses &amp; Modest Essentials. Designed for tropical comfort with seamless WhatsApp ordering.</p>
       </div>
-      <div class="footer-links">
-        <button onclick="openFitModal()">Size &amp; Fit Guide</button>
+      <div class="footer-col">
+        <h4>Shop &amp; Tools</h4>
+        <button onclick="navigateTo('shop')">Collection</button>
         <button onclick="navigateTo('studio')">Mix &amp; Match Studio</button>
-        <button onclick="openAdminGate()">Owner Admin</button>
+        <button onclick="openFitModal()">Smart Fit Guide</button>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <button onclick="openWhatsAppConcierge()">WhatsApp Stylist</button>
+        <button onclick="openAdminGate()">Owner Admin Studio</button>
+        <span class="footer-note">Colombo &amp; 25-District Delivery</span>
       </div>
     </div>
   </footer>

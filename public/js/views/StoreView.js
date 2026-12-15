@@ -2,7 +2,7 @@ import { escapeHtml, formatLkr, getProductImages, getTotalStock } from '../utils
 
 export const StoreView = {
   renderCategoryPills(activeCategory) {
-    const categories = ['All', 'Dresses', 'Tops & Blouses', 'Co-ord Sets', 'Bottoms & Skirts', 'Modest & Ethnic', 'Saree Blouses', 'Accessories'];
+    const categories = ['All', 'Frocks', 'Blouses', 'Saree Blouses', 'Co-ord Sets', 'Skirts & Bottoms', 'Modest & Ethnic'];
     document.getElementById('categoryPills').innerHTML = categories
       .map((cat) => `<button class="cat-pill ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${escapeHtml(cat)}</button>`)
       .join('');
@@ -67,7 +67,7 @@ export const StoreView = {
   renderCatalog(list, state) {
     const grid = document.getElementById('productGrid');
     if (!list.length) {
-      grid.innerHTML = `<div class="card-panel" style="grid-column:1/-1; text-align:center;">No girls items matched your filter. Try clearing search or selecting "All".</div>`;
+      grid.innerHTML = `<div class="card-panel" style="grid-column:1/-1; text-align:center; padding:36px 20px;"><strong>New Frocks &amp; Blouses Dropping Soon!</strong><p class="muted" style="margin-top:6px;">No items match right now. Store owner can add new Frocks &amp; Blouses from Admin Studio.</p></div>`;
       return;
     }
     grid.innerHTML = list.map((p) => this.buildProductCardHtml(p, state)).join('');

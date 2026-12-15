@@ -902,6 +902,28 @@ async function deleteProduct(id, name) {
   }
 }
 
+async function clearAllProducts() {
+  if (!state.products.length) {
+    showToast('Inventory is already empty');
+    return;
+  }
+  if (!confirm(`Are you sure you want to delete ALL ${state.products.length} items from Ceymira inventory and Cloud?`)) return;
+  const ids = state.products.map((p) => p.id);
+  for (const id of ids) {
+    await fetch(`/api/products/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: StoreModel.authHeaders()
+    }).catch(() => {});
+    await CeymiraCloud.deleteProduct(id).catch(() => {});
+  }
+  localStorage.removeItem('ceymira_products_cache');
+  state.products = [];
+  await renderAdminDashboard();
+  renderCatalog();
+  renderStudio();
+  showToast('All dummy/test items cleared! Ready for your real Frocks & Blouses ✨');
+}
+
 async function updateOrderStatus(id, status) {
   await fetch(`/api/orders/${encodeURIComponent(id)}`, {
     method: 'PATCH',
@@ -1054,6 +1076,7 @@ Object.assign(window, {
   removeCrudImage,
   submitProductCrud,
   deleteProduct,
+  clearAllProducts,
   updateOrderStatus,
   deleteOrder,
   changeAdminPinSecure,

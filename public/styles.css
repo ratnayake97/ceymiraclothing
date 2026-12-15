@@ -2652,3 +2652,26 @@ html, body {
     bottom: -14px;
   }
 }
+
+/* Zero Image Cropping Across All Product Cards, Lookbook Tiles & Modals */
+.preview-tile img {
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #F1F7FC;
+  padding: 6px;
+}
+
+.product-media img,
+.modal-main-img,
+.slot-img-wrap img {
+  object-fit: contain;
+  background: #F1F7FC;
+}
+
+@media (max-width: 768px) {
+  .preview-tile img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+}
